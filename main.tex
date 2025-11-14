@@ -1,0 +1,146 @@
+\documentclass{article}
+\usepackage{graphicx, siunitx, subcaption} % Required for inserting images
+\usepackage{libertinus}
+\usepackage[top=2.0cm, bottom=2.0cm, left=3cm, right=3cm]{geometry}
+
+\title{williams2026-contrails}
+\author{daw538 }
+\date{November 2025}
+
+\begin{document}
+
+\maketitle
+
+Possible target journals:
+\begin{itemize}
+    \itemsep0em
+    \item JGR Atmospheres \textit{(has transitional agreement)}
+    \item Environmental Research Letters \textit{(has transitional agreement)}
+    \item Atmospheric Chemistry \& Physics \textit{(ukri funds)}
+    \item QJRMS \textit{(has transitional agreement)}
+    \item GMD (our work isn't exactly model development, more statistical inference) \textit{(ukri funds)}
+\end{itemize}
+
+Figure summary
+\begin{itemize}
+    \itemsep0em
+    % METHODOLOGY
+    \item Figure 1: Tagging algorithm
+    \item Figure 2: Demonstration of climate extraction
+    \item Figure 3: Projecting inside/outside contrails
+    % RESULTS
+    \item Figure 4: Map of contrail boundaries
+    \item Figure 5: Comparison of distributions
+    \item Figure 6: CVM test results/informed prior
+    \item Figure 7: Comparison of flat vs informed prior
+    \item Figure 8: Confusion matrix/test results
+    \item Figure 9: Use validation dataset to demonstrate predictions
+\end{itemize}
+
+
+\newpage
+\section{Introduction}
+The impact of the aviation industry 
+
+
+
+\section{Methods}
+
+\section{Contrail and Atmospheric Extraction}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\linewidth]{plots/open_contrails_method_1.png}
+        \caption{Caption 1}
+    \end{subfigure}
+    %\hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\linewidth]{plots/open_contrails_method_2.png}
+        \caption{Caption 2}
+    \end{subfigure}
+    %\hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\linewidth]{plots/open_contrails_method_4.png}
+        \caption{Caption 3}
+    \end{subfigure}
+    \caption{Overall figure caption}
+\end{figure}
+
+
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{plots/open_contrails_20190615_0030_46.2N_119.8W_atmos_contrail_1_grid.png}
+    \caption{Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{plots/extraction_schematic.pdf}
+    \caption{Schematic of contrail extraction and projection. The flight path (FP) is assumed to extend along a great-circle beyond the boundary (B) points of the contrail (C). Stippling represents a region of high relative humidity conducive to contrail formation. External (E) and internal (I) projections of the contrail boundary along the flight path are applied to both ends of contrail (only one end is demonstrated for clarity).}
+    \label{fig:contrail_projection}
+\end{figure}
+
+\subsection{Statistical Inference \& Predictions}
+
+
+
+\section{Results}
+
+
+\section{Discussion \& Conclusions}
+
+
+
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{plots/population_analysis_contrail_boundary_locations_map.pdf}
+    \caption{Distribution of extracted contrail endpoints derived from the Open Contrails dataset. Dashed red bounding box represents spatial extend of $0.25^\circ$ ERA-5 data.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{plots/population_analysis_contrail_boundary_conditions_r_distribution_by_pressure_level_v2.pdf}
+    \includegraphics[width=0.9\linewidth]{plots/population_analysis_random_conditions_r_distribution_by_pressure_level_v2.pdf}
+    \includegraphics[width=0.9\linewidth]{plots/population_analysis_contrail_conditions_differences_r_distribution_by_pressure_level_v2.pdf}
+    \caption{Distributions of sampled binned relative humidity at 12 ERA-5 pressure levels: (a) for extracted contrail endpoints; (b) for stochastic sampling of domain; (c) difference between the two distributions. Total number of samples in each histogram is equal.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{plots/population_analysis_statistical_test_cvm_test_statistic_by_pressure_level.pdf}
+    \caption{Caption}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{plots/population_analysis_bayes_factor_rh_pressure_contrail_boundary_conditions.pdf}
+    \caption{}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{plots/f1_classifier_performance_metrics.pdf}
+    \caption{Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\end{document}
