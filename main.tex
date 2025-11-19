@@ -1,27 +1,106 @@
-\documentclass{article}
-\usepackage{graphicx, siunitx, subcaption} % Required for inserting images
-\usepackage{libertinus}
-\usepackage[top=2.0cm, bottom=2.0cm, left=3cm, right=3cm]{geometry}
+%% Copernicus Publications Manuscript Preparation Template for LaTeX Submissions
+%% ---------------------------------
+%% This template should be used for copernicus.cls
+%% The class file and some style files are bundled in the Copernicus Latex Package, which can be downloaded from the different journal webpages.
+%% For further assistance please contact Copernicus Publications at: production@copernicus.org
+%% https://publications.copernicus.org/for_authors/manuscript_preparation.html
 
-\title{williams2026-contrails}
-\author{daw538 }
-\date{November 2025}
+
+%% Please use the following documentclass and journal abbreviations for preprints and final revised papers.
+
+%% 2-column papers and preprints
+\documentclass[acp, manuscript]{copernicus}
+%% Journal abbreviations (please use the same for preprints and final revised papers)
+% Atmospheric Chemistry and Physics (acp)
+
+
+%% \usepackage commands included in the copernicus.cls:
+%\usepackage[german, english]{babel}
+%\usepackage{tabularx}
+%\usepackage{cancel}
+%\usepackage{multirow}
+%\usepackage{supertabular}
+%\usepackage{algorithmic}
+%\usepackage{algorithm}
+%\usepackage{amsthm}
+%\usepackage{float}
+%\usepackage{subfig}
+%\usepackage{rotating}
+
 
 \begin{document}
 
+\title{Using Population Statistics from Reanalysis to Predict the Occurrence of Aviation Contrails}
+
+
+% \Author[affil]{given_name}{surname}
+
+\Author[1][d.a.williams3@exeter.ac.uk]{D. A.}{Williams} %% correspondence author
+\Author[1,2]{C. J.}{Morcrette}
+\Author[1]{J. M.}{Haywood}
+
+\affil[1]{University of Exeter}
+\affil[2]{Met Office}
+
+%% The [] brackets identify the author with the corresponding affiliation. 1, 2, 3, etc. should be inserted.
+
+%% If an author is deceased, please add \deceased[$Deceased date if applicable$]{$Author number$} (e.g. \deceased[13 November 2015]{2}) at the end of the affiliations. The author number depends on the placement of the author in the author list, e.g. the third author has number 3.
+
+%% If authors contributed equally, please add \equalcontrib{$Author numbers$} (e.g. \equalcontrib{1,3}) at the end of the affiliations. The author number depends on the placement of the author in the author list, e.g. the third author has number 3.
+
+\runningtitle{TEXT}
+\runningauthor{Williams, D. A.}
+
+\received{}
+\pubdiscuss{} %% only important for two-stage journals
+\revised{}
+\accepted{}
+\published{}
+%% These dates will be inserted by Copernicus Publications during the typesetting process.
+
+\firstpage{1}
 \maketitle
 
-Possible target journals:
-\begin{itemize}
-    \itemsep0em
-    \item JGR Atmospheres \textit{(has transitional agreement)}
-    \item Environmental Research Letters \textit{(has transitional agreement)}
-    \item Atmospheric Chemistry \& Physics \textit{(ukri funds)}
-    \item QJRMS \textit{(has transitional agreement)}
-    \item GMD (our work isn't exactly model development, more statistical inference) \textit{(ukri funds)}
-\end{itemize}
 
-Figure summary
+\begin{abstract}
+Decide on abstract later
+\end{abstract}
+
+\copyrightstatement{TEXT (optional)} %% This section is optional and can be used for copyright transfers.
+
+
+\introduction  %% \introduction[modified heading if necessary]
+The impact of the aviation industry 
+
+In common with other ice clouds, contrails and contrail-induced cirrus interact with both shortwave and longwave radiation. Their shortwave impact is via reflection of 
+
+
+If it persists to nighttime, there is only a longwave forcing, providing a net heating of the atmosphere
+
+For certain flights the radiative forcing is doubled by the presence of a persistent contrail
+
+Contrail rerouting has shown promise
+
+Shortcomings due to issues with predictability. Small scale, and lacks parameterisations
+
+
+
+
+
+We design a diagnostic contrail method
+
+
+Very few aircraft have the instrumentation to probe RH
+
+
+Contrails contribute to radiative forcing
+
+
+
+iclAs 
+
+
+
 \begin{itemize}
     \itemsep0em
     % METHODOLOGY
@@ -37,110 +116,362 @@ Figure summary
     \item Figure 9: Use validation dataset to demonstrate predictions
 \end{itemize}
 
-
-\newpage
-\section{Introduction}
-The impact of the aviation industry 
-
-
-
 \section{Methods}
 
-\section{Contrail and Atmospheric Extraction}
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}{0.3\textwidth}
-        \includegraphics[width=\linewidth]{plots/open_contrails_method_1.png}
-        \caption{Caption 1}
-    \end{subfigure}
-    %\hfill
-    \begin{subfigure}{0.3\textwidth}
-        \includegraphics[width=\linewidth]{plots/open_contrails_method_2.png}
-        \caption{Caption 2}
-    \end{subfigure}
-    %\hfill
-    \begin{subfigure}{0.3\textwidth}
-        \includegraphics[width=\linewidth]{plots/open_contrails_method_4.png}
-        \caption{Caption 3}
-    \end{subfigure}
-    \caption{Overall figure caption}
-\end{figure}
 
 
 
-
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.9\linewidth]{plots/open_contrails_20190615_0030_46.2N_119.8W_atmos_contrail_1_grid.png}
-    \caption{Caption}
-    \label{fig:placeholder}
-\end{figure}
-
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.6\linewidth]{plots/extraction_schematic.pdf}
-    \caption{Schematic of contrail extraction and projection. The flight path (FP) is assumed to extend along a great-circle beyond the boundary (B) points of the contrail (C). Stippling represents a region of high relative humidity conducive to contrail formation. External (E) and internal (I) projections of the contrail boundary along the flight path are applied to both ends of contrail (only one end is demonstrated for clarity).}
-    \label{fig:contrail_projection}
-\end{figure}
-
+A major difficulty in being able to 
+\subsection{Contrail and Atmospheric Extraction}
 \subsection{Statistical Inference \& Predictions}
 
-
-
-\section{Results}
-
-
-\section{Discussion \& Conclusions}
+TEXT
 
 
 
+%\begin{figure}[htbp]
+%    \centering
+%    \begin{subfigure}{0.3\textwidth}
+%        \includegraphics[width=\linewidth]{plots/open_contrails_method_1.png}
+%        \caption{Caption 1}
+%    \end{subfigure}
+%%    %\hfill
+%    \begin{subfigure}{0.3\textwidth}
+%        \includegraphics[width=\linewidth]{plots/open_contrails_method_2.png}
+%        \caption{Caption 2}
+%    \end{subfigure}
+%    %\hfill
+%    \begin{subfigure}{0.3\textwidth}
+%        \includegraphics[width=\linewidth]{plots/open_contrails_method_4.png}
+%        \caption{Caption 3}
+%%    \end{subfigure}
+%    \caption{Overall figure caption}
+%\end{figure}
 
-
-
-\begin{figure}
+\begin{figure*}[htbp]
     \centering
-    \includegraphics[width=1.0\linewidth]{plots/population_analysis_contrail_boundary_locations_map.pdf}
+    \includegraphics[width=0.8\textwidth]{plots/open_contrails_method_panel.png}
+    \caption{Example pipeline showing identification of extractable contrails from satellite imagery: (a) false-colour GOES-16 image using the ash colour scheme \citep{kulik2019-Satellitebased}; (b) contrails tagged by human labellers in the Open Contrails \citep{ng2024-Contrail} dataset; (c) contrails identified from the human-tagged data, using an algorithm to provide start/end locations.}
+    \label{fig:contrail_extraction_method}
+\end{figure*}
+
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{plots/open_contrails_contrail_extraction.png}
+    \caption{Extraction of ERA-5 relative humidity field for a single contrail: (a) shows the selected contrail emboldened in white against the relative humidity field at 200~\unit{hPa}, with the dotted line representing a projected extension of the contrail path along a great circle; (b) provides a cross-sectional view of the upper troposphere along the projected path, with the contrail location shown by the shaded region; (c) provides vertical profiles at each end of the contrail; (d) provides a similar view to (b) but focusses on pressure levels between $175$--$300$~\unit{hPa} for easier comparison.}
+    \label{fig:contrail_extraction_example}
+\end{figure*}
+
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=12cm]{plots/extraction_schematic.pdf}
+    \caption{Schematic of contrail extraction and projection. The flight path (FP) is assumed to extend along a great-circle beyond the boundary (B) points of the contrail (C). Stippling represents a region of high relative humidity conducive to contrail formation. External (E) and internal (I) projections of the contrail boundary along the flight path are applied to both ends of contrail (only one end is demonstrated for clarity).}
+    \label{fig:contrail_projection}
+\end{figure*}
+
+
+\subsection{HEADING}
+TEXT
+
+
+\subsubsection{HEADING}
+
+
+
+
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=12cm]{plots/population_analysis_contrail_boundary_locations_map.pdf}
     \caption{Distribution of extracted contrail endpoints derived from the Open Contrails dataset. Dashed red bounding box represents spatial extend of $0.25^\circ$ ERA-5 data.}
-    \label{fig:placeholder}
-\end{figure}
+    \label{fig:contrail_boundary_map}
+\end{figure*}
 
 
 
-\begin{figure}
+\begin{figure*}
     \centering
-    \includegraphics[width=0.9\linewidth]{plots/population_analysis_contrail_boundary_conditions_r_distribution_by_pressure_level_v2.pdf}
-    \includegraphics[width=0.9\linewidth]{plots/population_analysis_random_conditions_r_distribution_by_pressure_level_v2.pdf}
-    \includegraphics[width=0.9\linewidth]{plots/population_analysis_contrail_conditions_differences_r_distribution_by_pressure_level_v2.pdf}
+    \includegraphics[width=12cm]{plots/population_analysis_contrail_boundary_conditions_r_distribution_by_pressure_level_v2.pdf}
+    \includegraphics[width=12cm]{plots/population_analysis_random_conditions_r_distribution_by_pressure_level_v2.pdf}
+    \includegraphics[width=12cm]{plots/population_analysis_contrail_conditions_differences_r_distribution_by_pressure_level_v2.pdf}
     \caption{Distributions of sampled binned relative humidity at 12 ERA-5 pressure levels: (a) for extracted contrail endpoints; (b) for stochastic sampling of domain; (c) difference between the two distributions. Total number of samples in each histogram is equal.}
-    \label{fig:placeholder}
-\end{figure}
+    \label{fig:rh_distributions}
+\end{figure*}
 
 
 
 
-\begin{figure}
+\begin{figure*}
     \centering
-    \includegraphics[width=0.7\linewidth]{plots/population_analysis_statistical_test_cvm_test_statistic_by_pressure_level.pdf}
+    \includegraphics[width=12cm]{plots/population_analysis_statistical_test_cvm_test_statistic_by_pressure_level.pdf}
     \caption{Caption}
-    \label{fig:placeholder}
-\end{figure}
-\begin{figure}
+    \label{fig:cvm_results}
+\end{figure*}
+\begin{figure*}
     \centering
-    \includegraphics[width=1.0\linewidth]{plots/population_analysis_bayes_factor_rh_pressure_contrail_boundary_conditions.pdf}
+    \includegraphics[width=14cm]{plots/population_analysis_bayes_factor_rh_pressure_contrail_boundary_conditions.pdf}
     \caption{}
-    \label{fig:placeholder}
-\end{figure}
+    \label{fig:bayes}
+\end{figure*}
 
 
-\begin{figure}
+\begin{figure*}
     \centering
-    \includegraphics[width=1.0\linewidth]{plots/f1_classifier_performance_metrics.pdf}
+    \includegraphics[width=12cm]{plots/f1_classifier_performance_metrics.pdf}
     \caption{Caption}
-    \label{fig:placeholder}
-\end{figure}
+    \label{fig:classification}
+\end{figure*}
+
+
+TEXT
+
+
+\conclusions  %% \conclusions[modified heading if necessary]
+TEXT
+
+%% The following commands are for the statements about the availability of data sets and/or software code corresponding to the manuscript.
+%% It is strongly recommended to make use of these sections in case data sets and/or software code have been part of your research the article is based on.
+
+\codeavailability{TEXT} %% use this section when having only software code available
+
+
+\dataavailability{TEXT} %% use this section when having only data sets available
+
+
+\codedataavailability{TEXT} %% use this section when having data sets and software code available
+
+
+%\sampleavailability{TEXT} %% use this section when having geoscientific samples available
+
+
+%\videosupplement{TEXT} %% use this section when having video supplements available
+
+
+\appendix
+\section{}    %% Appendix A
+
+\subsection{}     %% Appendix A1, A2, etc.
+
+
+\noappendix       %% use this to mark the end of the appendix section. Otherwise the figures might be numbered incorrectly (e.g. 10 instead of 1).
+
+%% Regarding figures and tables in appendices, the following two options are possible depending on your general handling of figures and tables in the manuscript environment:
+
+%% Option 1: If you sorted all figures and tables into the sections of the text, please also sort the appendix figures and appendix tables into the respective appendix sections.
+%% They will be correctly named automatically.
+
+%% Option 2: If you put all figures after the reference list, please insert appendix tables and figures after the normal tables and figures.
+%% To rename them correctly to A1, A2, etc., please add the following commands in front of them:
+
+\appendixfigures  %% needs to be added in front of appendix figures
+
+\appendixtables   %% needs to be added in front of appendix tables
+
+%% Please add \clearpage between each table and/or figure. Further guidelines on figures and tables can be found below.
+
+
+
+\authorcontribution{TEXT} %% this section is mandatory
+
+\competinginterests{TEXT} %% this section is mandatory even if you declare that no competing interests are present
+
+\disclaimer{TEXT} %% optional section
+
+\begin{acknowledgements}
+TEXT
+\end{acknowledgements}
+
+
+
+
+%% REFERENCES
+
+%% The reference list is compiled as follows:
+
+%\begin{thebibliography}{}
+
+%\bibitem[AUTHOR(YEAR)]{LABEL1}
+%REFERENCE 1
+
+%\bibitem[AUTHOR(YEAR)]{LABEL2}
+%REFERENCE 2
+
+%\end{thebibliography}
+
+%% Since the Copernicus LaTeX package includes the BibTeX style file copernicus.bst,
+%% authors experienced with BibTeX only have to include the following two lines:
+%%
+\bibliographystyle{copernicus}
+\bibliography{contrails.bib}
+%%
+%% URLs and DOIs can be entered in your BibTeX file as:
+%%
+%% URL = {http://www.xyz.org/~jones/idx_g.htm}
+%% DOI = {10.5194/xyz}
+
+
+%% LITERATURE CITATIONS
+%%
+%% command                        & example result
+%% \citet{jones90}|               & Jones et al. (1990)
+%% \citep{jones90}|               & (Jones et al., 1990)
+%% \citep{jones90,jones93}|       & (Jones et al., 1990, 1993)
+%% \citep[p.~32]{jones90}|        & (Jones et al., 1990, p.~32)
+%% \citep[e.g.,][]{jones90}|      & (e.g., Jones et al., 1990)
+%% \citep[e.g.,][p.~32]{jones90}| & (e.g., Jones et al., 1990, p.~32)
+%% \citeauthor{jones90}|          & Jones et al.
+%% \citeyear{jones90}|            & 1990
+
+
+
+%% FIGURES
+
+%% When figures and tables are placed at the end of the MS (article in one-column style), please add \clearpage
+%% between bibliography and first table and/or figure as well as between each table and/or figure.
+
+% The figure files should be labelled correctly with Arabic numerals (e.g. fig01.jpg, fig02.png).
+
+
+%% ONE-COLUMN FIGURES
+
+%%f
+%\begin{figure}[t]
+%\includegraphics[width=8.3cm]{FILE NAME}
+%\caption{TEXT}
+%\end{figure}
+%
+%%% TWO-COLUMN FIGURES
+%
+%%f
+%\begin{figure*}[t]
+%\includegraphics[width=12cm]{FILE NAME}
+%\caption{TEXT}
+%\end{figure*}
+%
+%
+%%% TABLES
+%%%
+%%% The different columns must be seperated with a & command and should
+%%% end with \\ to identify the column brake.
+%
+%%% ONE-COLUMN TABLE
+%
+%%t
+%\begin{table}[t]
+%\caption{TEXT}
+%\begin{tabular}{column = lcr}
+%\tophline
+%
+%\middlehline
+%
+%\bottomhline
+%\end{tabular}
+%\belowtable{} % Table Footnotes
+%\end{table}
+%
+%%% TWO-COLUMN TABLE
+%
+%%t
+%\begin{table*}[t]
+%\caption{TEXT}
+%\begin{tabular}{column = lcr}
+%\tophline
+%
+%\middlehline
+%
+%\bottomhline
+%\end{tabular}
+%\belowtable{} % Table Footnotes
+%\end{table*}
+%
+%%% LANDSCAPE TABLE
+%
+%%t
+%\begin{sidewaystable*}[t]
+%\caption{TEXT}
+%\begin{tabular}{column = lcr}
+%\tophline
+%
+%\middlehline
+%
+%\bottomhline
+%\end{tabular}
+%\belowtable{} % Table Footnotes
+%\end{sidewaystable*}
+%
+%
+%%% MATHEMATICAL EXPRESSIONS
+%
+%%% All papers typeset by Copernicus Publications follow the math typesetting regulations
+%%% given by the IUPAC Green Book (IUPAC: Quantities, Units and Symbols in Physical Chemistry,
+%%% 2nd Edn., Blackwell Science, available at: http://old.iupac.org/publications/books/gbook/green_book_2ed.pdf, 1993).
+%%%
+%%% Physical quantities/variables are typeset in italic font (t for time, T for Temperature)
+%%% Indices which are not defined are typeset in italic font (x, y, z, a, b, c)
+%%% Items/objects which are defined are typeset in roman font (Car A, Car B)
+%%% Descriptions/specifications which are defined by itself are typeset in roman font (abs, rel, ref, tot, net, ice)
+%%% Abbreviations from 2 letters are typeset in roman font (RH, LAI)
+%%% Vectors are identified in bold italic font using \vec{x}
+%%% Matrices are identified in bold roman font
+%%% Multiplication signs are typeset using the LaTeX commands \times (for vector products, grids, and exponential notations) or \cdot
+%%% The character * should not be applied as mutliplication sign
+%
+%
+%%% EQUATIONS
+%
+%%% Single-row equation
+%
+%\begin{equation}
+%
+%\end{equation}
+%
+%%% Multiline equation
+%
+%\begin{align}
+%& 3 + 5 = 8\\
+%& 3 + 5 = 8\\
+%& 3 + 5 = 8
+%\end{align}
+%
+%
+%%% MATRICES
+%
+%\begin{matrix}
+%x & y & z\\
+%x & y & z\\
+%x & y & z\\
+%\end{matrix}
+%
+%
+%%% ALGORITHM
+%
+%\begin{algorithm}
+%\caption{...}
+%\label{a1}
+%\begin{algorithmic}
+%...
+%\end{algorithmic}
+%\end{algorithm}
+%
+%
+%%% CHEMICAL FORMULAS AND REACTIONS
+%
+%%% For formulas embedded in the text, please use \chem{}
+%
+%%% The reaction environment creates labels including the letter R, i.e. (R1), (R2), etc.
+%
+%\begin{reaction}
+%%% \rightarrow should be used for normal (one-way) chemical reactions
+%%% \rightleftharpoons should be used for equilibria
+%%% \leftrightarrow should be used for resonance structures
+%\end{reaction}
+%
+%
+%%% PHYSICAL UNITS
+%%%
+%%% Please use \unit{} and apply the exponential notation
 
 
 \end{document}
