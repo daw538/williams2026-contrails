@@ -39,8 +39,8 @@
 \Author[1,2]{C. J.}{Morcrette}
 \Author[1]{J. M.}{Haywood}
 
-\affil[1]{University of Exeter}
-\affil[2]{Met Office}
+\affil[1]{Department of Mathematics and Statistics, University of Exeter, Exeter, UK}
+\affil[2]{Met Office, Exeter, EX1 3PB, UK}
 
 %% The [] brackets identify the author with the corresponding affiliation. 1, 2, 3, etc. should be inserted.
 
@@ -85,6 +85,108 @@ Shortcomings due to issues with predictability. Small scale, and lacks parameter
 
 
 
+\begin{itemize}
+\itemsep-0.75em
+
+% Contrail distribution history
+\item \citep{gierens1999-Diagnostic} - The global distribution of contrails is highly non-uniform
+\item \citep{gierens2000-size} - size distribution of ice supersaturated regions
+
+% Policy
+\item \citep{penner1999-Aviation} - IPCC special report on aviation, effect of contrails have been known for a long time
+\item \citep{lee2009-Aviation} - 5\% of anthropogenic radiative forcing from aviation industry. Source of radiative forcing figure everyone uses
+\item \citep{vaugeois2019-International} - 5\% per annum growth of the aviation industry
+\item \citep{lee2020-Updated} - EU policy update on non-co2 aviation strategies (i.e. framework and justification)
+\item \citep{lee2021-contribution} - 57\% of aviation ERF comes from contrail cloud coverage effects. Has tasty radiative forcing figures
+\item \citep{jaramillo2022-IPCC6} - IPCC report 6: Transport - predictions for future aviation growth
+\item \citep{cathcart2024-Understanding} - industry policy summary
+\item \citep{mccausland2024-Aviation} - IATA contrails summary
+\item \citep{miller2024-Five} - sustatinable aviation goals
+\item \citep{t&e2025-Contrail} - contrail avoidance strategies in policy
+
+ 
+% Case studies
+\item \citep{duda2004-Case} - contrails over great lakes
+\item \citep{haywood2009-case} - case study of persistent contrails
+\item \citep{voigt2010-Insitu} - field observations of contrails with chaser aircraft
+\item \citep{digby2021-Observational} - changes and constraints to forcing by pre/post covid comparisons
+\item \citep{quaas2021-Climate} - satellite observations pre/post covid
+\item \citep{voigt2021-Cleaner} - cleaner aviation fuels reduce contrail cloudiness, field campaign
+\item \citep{gryspeerdt2024-Operational} - newer aircraft contributing to longer lived contrails
+\item \citep{martinfrias2024-Feasibility} - industry feasibility of a commercial flight planning tool for contrail avoidance
+\item \citep{sonabend-w2024-Feasibility} - similar to above (google)
+\item \citep{singh2024-Understanding} - contrails review
+
+
+% Satellite observations
+\item \citep{mannstein2010-Groundbased} - validation of contrails in satellite imagery with ground-based observations
+\item \citep{schumann2013-Contrail} - ground verification of contrails
+\item \citep{chevallier2023-Linear} - contrail matching from satellite and air traffic data
+\item \citep{driver2025-Factors} - limitations for satellite detection
+
+% Ground observations (some in other sections)
+\item \citep{low2025-Groundbased} - Comparisons of ground-based observations with reanalysis and cocntrail model simulations
+
+
+% as ice supersaturation
+\item \citep{radel2010-Validating} - verifying ice supersaturation regions with persistent contrails and radiosonde measurements in ECMWF IFS
+\item \citep{gierens2020-How} - how well can persistent contrails be predicted
+
+
+% Modelling
+\item \citep{schumann2012-contrail} - pycontrails/CoCIP model. Takes air traffic information to simulate full life cycle of contrail
+\item \citep{schumann2012-Parametric} - modelling radiative forcing of contrails
+\item \citep{bock2016-Reassessing} - radiative forcing of contrails with cliamte models
+\item \citep{fritz2020-role} - atmospheric impact of aircraft emissions
+\item \citep{teoh2020-Climate} - quantifying uncertainty of contrail radiative forcing with CoCIP etc
+\item \citep{teoh2022-Aviation} - quantifying RF from contrails
+\item \citep{ortiz2024-SatelliteBased} - contrail radiative forcing (also case study)
+\item \citep{roosenbrand2023-Contrail} - Contrail height estimation with shadows (compare with ML method meijer)
+\item \citep{platt2024-effect} - uncertainty in humidity and model parameters on prediction of contrail EF
+\item \citep{petzold2025-Most} - uncertainty in RF for contrails and contrail induced cirrus
+\item \citep{zhang2025-Impact} - link between contrail cirrus RF and host climate model
+
+
+% Contrail rerouting
+\item \citep{filippone2015-Assessment} - contrail rerouting strategies
+\item \citep{grewe2014-Reduction} - case study of rerouting opportunities. 25\% decrease in contrail forcing vs 0.5\% co2 cost. Transatlantic winter flight
+\item \citep{yin2018-Impact} - trajectory characteristics when avoiding formation of persistent contrails for transatplantic. less than 2\% increase in flight time required
+\item \citep{avila2019-Reducing} - A cast study of targeted contrail avoidance <1\% increase in fuel burn, reduced radaitive forcing by 92\%. Has plots that show distribution of flights at each FL
+\item \citep{teoh2020-Mitigating} - how avoidance and technology adoption reduces energy forcing (EF) 
+
+
+
+
+% Machine Learning methods
+\item \citep{kulik2019-Satellitebased} using ML for detect contrails from satellite images
+\item \citep{mccloskey2023-Estimates} - goes16 irradiance (google) using ML
+\item \citep{geraedts2024-scalable} - computer vision  with matched flights to measure contrail (google)
+\item \citep{meijer2024-Contrail} - contrail height estimation using ML
+\item \citep{ng2024-Contrail} - Open Contrails paper
+\item \citep{yu2024-Highresolution} - thermal identification of contrails with ML methods
+\item \citep{pertino2024-GroundBased} - ground based detection with ML methods
+
+
+% Ship tracking
+\item \citep{manshausen2022-Invisible}
+
+
+
+% Datasets
+\item \citep{hersbach2020-ERA5} - era5 reanalysis
+\item \citep{mccloskey2021-humanlabeled} - human labelled landsat-8 contrails dataset (google)
+\item \citep{googleresearch2024-OpenContrails} - Open Contrails
+\item \citep{jarry2024-Contrail} - deep learning to detect contrails
+\item \citep{gourgue2025-dataset} - ground based tagged dataset
+\item \citep{sarna2025-Benchmarking} - algorithms for attributing satellite observed contrails to flights
+
+
+% Python
+\item \citep{breakthroughenergyfoundation2022-Contrails} - contrails API
+
+\end{itemize}
+
+
 
 
 We design a diagnostic contrail method
@@ -101,8 +203,27 @@ iclAs
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Contrai
+
+
+
+
+
 \begin{itemize}
-    \itemsep0em
+    \itemsep-1em
     % METHODOLOGY
     \item Figure 1: Tagging algorithm
     \item Figure 2: Demonstration of climate extraction
@@ -280,7 +401,7 @@ TEXT
 \disclaimer{TEXT} %% optional section
 
 \begin{acknowledgements}
-TEXT
+\citep{chen2024-Quantifying}
 \end{acknowledgements}
 
 
