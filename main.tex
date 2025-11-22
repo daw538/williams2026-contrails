@@ -35,9 +35,9 @@
 
 % \Author[affil]{given_name}{surname}
 
-\Author[1][d.a.williams3@exeter.ac.uk]{D. A.}{Williams} %% correspondence author
-\Author[1,2]{C. J.}{Morcrette}
-\Author[1]{J. M.}{Haywood}
+\Author[1][d.a.williams3@exeter.ac.uk]{Daniel A.}{Williams} %% correspondence author
+\Author[1,2]{Cyril J.}{Morcrette}
+\Author[1]{James M.}{Haywood}
 
 \affil[1]{Department of Mathematics and Statistics, University of Exeter, Exeter, UK}
 \affil[2]{Met Office, Exeter, EX1 3PB, UK}
@@ -70,7 +70,56 @@ Decide on abstract later
 
 
 \introduction  %% \introduction[modified heading if necessary]
-The impact of the aviation industry 
+The aviation sector is a global multi-billion pound industry that continues to experience rapid growth, in spite of both a temporary contraction due to a global pandemic \citep{icao2023-Effects} and the continuing background of the climate crisis. Passenger and freight flows approximately quadrupled between 1990 and 2019---with the industry having now rebounded past pre-pandemic levels \citep{icao2024-Passenger}, a 5\% per annum growth predicted over the coming decade \citep{vaugeois2019-International, jaramillo2022-IPCC6}. We must acknowledge therefore that, despite the climate crisis, the aviation industry is unlikely to disappear and we should therefore direct efforts into reducing the climate impacts of the sector as a whole.
+
+Whilst being an important global economic activity, emissions from aviation have important impacts on the climate system, with approximately 3.5\% of the global anthropogenic effective radiative forcing (ERF) coming from the sector \citep{lee2009-Aviation}. Aviation therefore results in a net warming to Earth's climate which may be attributed to both \chem{CO_2} and non-\chem{CO_2} effects. The \chem{CO_2} forcings are understood to a high confidence and relate directly to the burning of fossil-derived hydrocarbons as fuel. In future, electrification will allow the decarbonisation of many economic sectors, however it presently cannot provide a `silver bullet' for aviation. Electric planes are expected to play a role in short-haul flights, but batteries lack the required energy density for long-haul routes \citep{schwab2021-Electrification}. Hydrogen, whilst possibly offering greater range than batteries, is fraught by logistical complications and hence also currently unable to replace conventional fossil fuel technologies \citep{yusaf2022-Sustainable, degirmenci2023-Challenges}. It is expected that hydrogen and battery planes will only provide a modest contribution by 2050 \citep{iata2021-NetZero, iea2021-Net}. A much larger expectation is placed on sustainable aircraft fuels (SAFs), which are otherwise conventional aviation fuels but produced from non-fossil sources; with the intention this provides a lower total carbon footprint for the industry by using biofuels or other low carbon or carbon neutral in their manufacture \citep{bauen2020-Sustainable, bergero2023-Pathways}.
+
+With the above developments and assumed future reliance upon SAFs, non-\chem{CO_2} forcings will continue to play a significant and increasing part to the total aviation ERF. Fuels and aircraft designs are actively being developed to reduce the effects of nitrogen oxide (\chem{NO_x}) emissions, aerosols (black carbon and sulphates), and stratospheric water vapour. These however are each dwarfed by the contribution from contrail cirrus clouds in high-humidity regions \citep{lee2021-contribution}. 
+
+Contrails are linear ice clouds that form in the upper troposphere in the wake of an aircraft that passes through a region of cold, humid air. Combustion of a hydrocarbon fuel (i.e.~kerosene) produces water along with \chem{CO_2} as products. As water vapour exits the hot exhaust of a jet engine, the entrainment and mixing of cold ambient air into the exhaust plume can lead to the formation of ice crystals around nucleation particles if the additional water provided from the plane exceeds the local saturation vapour pressure \citep{schmidt1941-entstehung, appleman1953-Formation, schumann1996-conditions}. Ordinarily diffusion and turbulence from the aircraft wake will act to dissipate the contrail within the space of minutes. If however conditions remain supersaturated with respect to ice, the contrail will persist, often being advected and sheared into an extended contrail-induced cirrus cloud \citep{haywood2009-case}
+
+
+explain how contrails modify radiation
+
+
+
+
+
+Justification for trying rerouting...
+
+
+
+
+Challenges for predicting...
+
+
+
+
+Attempts so far...
+
+
+
+
+Why our method is novel...
+
+
+
+
+
+high humidity - not all flights - high contribution by a few - transatlantic, cold, moist regions
+
+
+
+
+\citep{penner1999-Aviation} - IPCC special report on aviation, effect of contrails have been known for a long time
+
+\citep{lee2020-Updated} - EU policy update on non-co2 aviation strategies (i.e. framework and justification)
+
+\citep{lee2021-contribution} - 57\% of aviation ERF comes from contrail cloud coverage effects. Has tasty radiative forcing figures
+
+
+As hydrocarbons, SAFs still produce both - Hydrogen and SAFs still release - SAFs still produce CO2 and water 
+
 
 In common with other ice clouds, contrails and contrail-induced cirrus interact with both shortwave and longwave radiation. Their shortwave impact is via reflection of 
 
@@ -83,6 +132,11 @@ Contrail rerouting has shown promise
 
 Shortcomings due to issues with predictability. Small scale, and lacks parameterisations
 
+We design a diagnostic contrail method
+
+
+Very few aircraft have the instrumentation to probe RH
+
 
 
 \begin{itemize}
@@ -93,12 +147,7 @@ Shortcomings due to issues with predictability. Small scale, and lacks parameter
 \item \citep{gierens2000-size} - size distribution of ice supersaturated regions
 
 % Policy
-\item \citep{penner1999-Aviation} - IPCC special report on aviation, effect of contrails have been known for a long time
-\item \citep{lee2009-Aviation} - 5\% of anthropogenic radiative forcing from aviation industry. Source of radiative forcing figure everyone uses
-\item \citep{vaugeois2019-International} - 5\% per annum growth of the aviation industry
-\item \citep{lee2020-Updated} - EU policy update on non-co2 aviation strategies (i.e. framework and justification)
-\item \citep{lee2021-contribution} - 57\% of aviation ERF comes from contrail cloud coverage effects. Has tasty radiative forcing figures
-\item \citep{jaramillo2022-IPCC6} - IPCC report 6: Transport - predictions for future aviation growth
+
 \item \citep{cathcart2024-Understanding} - industry policy summary
 \item \citep{mccausland2024-Aviation} - IATA contrails summary
 \item \citep{miller2024-Five} - sustatinable aviation goals
@@ -107,7 +156,7 @@ Shortcomings due to issues with predictability. Small scale, and lacks parameter
  
 % Case studies
 \item \citep{duda2004-Case} - contrails over great lakes
-\item \citep{haywood2009-case} - case study of persistent contrails
+\item \citep{} - case study of persistent contrails
 \item \citep{voigt2010-Insitu} - field observations of contrails with chaser aircraft
 \item \citep{digby2021-Observational} - changes and constraints to forcing by pre/post covid comparisons
 \item \citep{quaas2021-Climate} - satellite observations pre/post covid
@@ -188,35 +237,6 @@ Shortcomings due to issues with predictability. Small scale, and lacks parameter
 
 
 
-
-We design a diagnostic contrail method
-
-
-Very few aircraft have the instrumentation to probe RH
-
-
-Contrails contribute to radiative forcing
-
-
-
-iclAs 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Contrai
 
 
 
