@@ -30,7 +30,7 @@
 
 \begin{document}
 
-\title{Using Population Statistics from Reanalysis to Predict the Occurrence of Aviation Contrails}
+\title{Using Population Statistics from Reanalysis to Predict the Occurrence of Aviation Contrails... A Bayesian Approach to Contrail Prediction...}
 
 % \Author[affil]{given_name}{surname}
 \Author[1][d.a.williams3@exeter.ac.uk]{Daniel A.}{Williams} %% correspondence author
@@ -74,18 +74,13 @@ At present, the majority of aviation ERF comes from non-\chem{CO_2} effects; the
 
 Contrails are narrow, linear, ice clouds that form in the upper troposphere in the wake of an aircraft passing through a region of cold, humid air. The combustion of any hydrocarbon fuel (e.g.~kerosene) or hydrogen produces water, which is first expelled as vapour out the hot exhaust of a jet engine. The entrainment and mixing of cold ambient air from the upper troposphere with the exhaust plume rapidly cools the vapour, allowing the formation of ice crystals around aerosol particles \citep{schumann1996-conditions, voigt2010-Insitu, karcher2018-Formation}. A contrail forms if the additional water provided from fuel combustion exceeds the local saturation vapour pressure \citep{schmidt1941-entstehung, appleman1953-Formation, schumann1996-conditions}, although ordinarily diffusion and turbulence in the wake of the aircraft will dissipate the contrail within a number of minutes. If however, ambient conditions are saturated with respect to ice, the contrail will persist \citep{sanogo2024-Variability}, often being advected and sheared into an extended contrail-induced cirrus cloud \citep{duda2004-Case, haywood2009-case, wang2024-Radiative}. The large ERF provided by contrails arises from their interaction with radiation as ice clouds, capable of contributing both a short-wave (cooling) and long-wave (warming) effect. During daytime, the two effects are opposite and broadly comparable, while at night contrails provide a strong warming effect \citep{penner1999-Aviation, digby2021-Observational, quaas2021-Climate, ortiz2024-SatelliteBased}, an order of magnitude higher than that due to \chem{CO_2}. The relative strength of the radiative forcing from contrails is such that they are the largest contributor to aviation ERF in spite of their short lifetime \citep{petzold2025-Most}.
 
-With contrails and contrail-induced cirrus providing the largest share to aviation ERF, there is increasing interest from governments and industry towards minimising non-\chem{CO_2} radiative forcing from flights \citep{lee2020-Updated}, particularly from contrails \citep{cathcart2024-Understanding, miller2024-Five, t&e2025-Contrail}. One strategy being explored is contrail avoidance/re-routeing \citep{filippone2015-Assessment, teoh2020-Mitigating}. As persistent contrails are observed only in cold, humid regions of the troposphere \citep{radel2010-Validating}, if it were possible to predict contrail-forming regions in advance of a flight, could we avoid making a contrail by subtly re-routeing the flight; thereby eliminating an additional source of non-\chem{CO_2} radiative forcing in the first place? A distinct advantage of this approach is that is need only be applied to the minority of flights that contribute disproportionately to the sector's ERF \citep{teoh2020-Mitigating}. The conditions required for persistent contrails are commonly found above the north Atlantic, so transatlantic flights between Europe and North America are a key target \citep{gierens1999-Diagnostic, minnis1999-Global, gierens2000-size, teoh2022-Aviation, wolf2024-Distribution}. Case studies have suggested that significant decreases in contrail ERF could be achieved for a marginal (0.5--2\%) increase in flight duration and \chem{CO_2} forcing; resulting from the additional fuel burn required to avoid the contrail formation region \citep{grewe2014-Reduction, yin2018-Impact, avila2019-Reducing, borella2024-importance}. With the clear potential for selective contrail avoidance to reduce the ERF from aviation, industry facing tools have already been developed \citep{martinfrias2024-Feasibility, sonabend-w2024-Feasibility}, further demonstrating interest in this area.
+With contrails and contrail-induced cirrus providing the largest share to aviation ERF, there is increasing interest from governments and industry towards minimising non-\chem{CO_2} radiative forcing from flights \citep{lee2020-Updated}, particularly from contrails \citep{cathcart2024-Understanding, miller2024-Five, t&e2025-Contrail}. One strategy being explored is contrail avoidance/re-routeing \citep{filippone2015-Assessment, teoh2020-Mitigating, sun2024-Contrail}. As persistent contrails are observed only in cold, humid regions of the troposphere \citep{radel2010-Validating}, if it were possible to predict contrail-forming regions in advance of a flight, could we avoid making a contrail by subtly re-routeing the flight; thereby eliminating an additional source of non-\chem{CO_2} radiative forcing in the first place? A distinct advantage of this approach is that is need only be applied to the minority of flights that contribute disproportionately to the sector's ERF \citep{teoh2020-Mitigating}. The conditions required for persistent contrails are commonly found in extra-tropical regions, so transatlantic flights between Europe and North America are a key target \citep{gierens1999-Diagnostic, minnis1999-Global, gierens2000-size, teoh2022-Aviation, wolf2024-Distribution} as well as flights over Japan \citep{sekine2025-Assessing}. Case studies have suggested that significant decreases in contrail ERF could be achieved for a marginal (0.5--2\%) increase in flight duration and \chem{CO_2} forcing; resulting from the additional fuel burn required to avoid the contrail formation region \citep{grewe2014-Reduction, yin2018-Impact, avila2019-Reducing, borella2024-importance}. With the clear potential for selective contrail avoidance to reduce the ERF from aviation, industry facing tools have already been developed \citep{martinfrias2024-Feasibility, sonabend-w2024-Feasibility}, further demonstrating interest in this area.
 
-A significant challenge for contrail avoidance schemes is regarding the quality and reliability of predicting where contrail-forming regions will be. One wishes to avoid diverting a flight around a predicted contrail-forming region only for the forecast to be inaccurate: not only will have additional fuel been burned, but a contrail might still form, leading to an increased total radiative forcing from the flight. At present, the task of predicting contrails is non-trivial through a combination of observational, physical, and numerical constraints \citep{gierens2020-How}. Very few aircraft in the global fleet have instrumentation capable of measuring relative humidity during flight \citep{mccausland2024-Aviation}, meaning we lack a high confidence dataset of the atmospheric conditions of contrails in situ. To overcome this, algorithms have been developed to match satellite imagery to flight data \citep{chevallier2023-Linear, sarna2025-Benchmarking}, though the resolution of infra-red imagers remains a constraint due to the thin shape of contrails \citep{driver2025-Factors}. \citet{mannstein2010-Groundbased, schumann2013-Contrail} and \citet{low2025-Groundbased} use ground-based imagery as an alternative, with \citet{roosenbrand2023-Contrail} leveraging this to estimate contrail height. \citet{schumann2012-contrail} and \citet{schumann2012-Parametric} provide a toolkit for predicting contrails, improving the ability to quantify radiative forcing of contrail producing flights \citep{engberg2025-Forecasting}. One drawback to this approach is that the micro-physics of ice clouds are notoriously complicated \citep{petzold2025-Most}, typically relying on parametrisations. This introduces uncertainties in prediction \citep{platt2024-effect}, resulting in different predictions for contrail ERF between models \citep{bock2016-Reassessing, zhang2025-Impact}. More recently, the development of machine learning (ML) methods have enabled a variety new approaches for contrail analysis, either replacing or augmenting methods previously summarised \citep{jarry2024-Contrail}: from identifying contrails in satellite \citep{kulik2019-Satellitebased, ng2024-Contrail, yu2024-Highresolution} and ground-based \citep{pertino2024-GroundBased} imagery; matching imagery with flight data \citep{geraedts2024-scalable}; to the reconstruction of contrail height \citep{meijer2024-Contrail}. 
+A significant challenge for contrail avoidance schemes is regarding the quality and reliability of predicting where contrail-forming regions will be. One wishes to avoid diverting a flight around a predicted contrail-forming region only for the forecast to be inaccurate: not only will have additional fuel been burned, but a contrail might still form, leading to an increased total radiative forcing from the flight. At present, the task of predicting contrails is non-trivial through a combination of observational, physical, and numerical constraints \citep{gierens2020-How}. Very few aircraft in the global fleet have instrumentation capable of measuring relative humidity during flight \citep{mccausland2024-Aviation}, meaning we lack a high confidence dataset of the atmospheric conditions of contrails in situ. To overcome this, algorithms have been developed to match satellite imagery to flight data \citep{chevallier2023-Linear, sarna2025-Benchmarking}, though the resolution of infra-red imagers remains a constraint due to the thin shape of contrails \citep{driver2025-Factors}. \citet{mannstein2010-Groundbased, schumann2013-Contrail} and \citet{low2025-Groundbased} use ground-based imagery as an alternative, with \citet{roosenbrand2023-Contrail} leveraging this to estimate contrail height. \citet{schumann2012-contrail} and \citet{schumann2012-Parametric} provide a toolkit for predicting contrails, improving the ability to quantify radiative forcing of contrail producing flights \citep{engberg2025-Forecasting}. One drawback to this approach is that the micro-physics of ice clouds are notoriously complicated \citep{petzold2025-Most}, typically relying on parametrisations. This introduces uncertainties in prediction \citep{platt2024-effect}, resulting in different predictions for contrail ERF between models \citep{bock2016-Reassessing, zhang2025-Impact}. More recently, the development of machine learning (ML) methods have enabled a variety new approaches for contrail analysis, replacing and/or augmenting methods previously summarised \citep{jarry2024-Contrail}: from identifying contrails in satellite \citep{kulik2019-Satellitebased, ng2024-Contrail, yu2024-Highresolution} and ground-based \citep{pertino2024-GroundBased} imagery; matching imagery with flight data \citep{geraedts2024-scalable}; to the reconstruction of contrail height \citep{meijer2024-Contrail}. 
 
+Both traditional and ML have relative advantages and disadvantages to be aware of. Traditional algorithmic approaches are typically easier to understand than ML methods, with decisions and outputs in general more interpretable. ML methods often suffer from the `black-box' problem, which industry partners and policymakers may be more reluctant to make use of if decisions cannot be adequately justified. Traditional methods however are somewhat reliant on parametrisation schemes, of which there is significant uncertainty and variation between models for linear ice clouds such as contrails [how many models have contrail prediction as core components?]. ML methods can potentially overcome this barrier since a model can `learn' any required parametrisations and these can be adjusted in the light of new data. Once trained, predictions provided by these models are quick and cheap to produce, which could be advantageous in the practical rollout of a contrail avoidance scheme. Another difficulty common to many approaches, ML and traditional alike, is the requirement to match observed contrails to real flight data at some stage in the analysis. This is a non-trivial task, especially since contrail height cannot be easily elucidated from imagery, whilst there is an additional complication in the form of flight data availability, which typically is only available for certain time periods; has to be requested explicitly and often at financial cost.
 
-
-Machine learning methods offer advantages such as speed of prediction (once trained) 
-
-
-
-
-
+We propose a new method that aims to provide a tool that overcomes some of the above issues, blending the scalability and ease of calculation of ML methods, with the robust scientific explainability of a statistical method.
 
 
 
@@ -97,18 +92,21 @@ Attempts so far...
 Why our method is novel...
 
 
+In the absence of in-situ measurements of the atmospheric conditions when contrails form, can we learn anything from the climate state in a reanalysis product? Reanalyses have a distinct coverage advantage, covering the entire planet of a wide time-frame.
 
-In the absence of a complete understanding of the atmospheric conditions used to 
 
+Make use of a Bayesian approach
 
-Uncertainty over contrail height
-
+Sure it has biases, but so does every model
 
 
 Using a ground-truth dataset
 
 
-
+Earlier studies have relied on matching satellite imagery to flight data
+Complex algorithms
+Commercially sensitive data
+Readiness for accessing past data
 
 
 
@@ -116,6 +114,29 @@ Using a ground-truth dataset
 
 
 \section{Methods}
+In order to construct a predictor for contrail occurrence, we first need to understand the meteorological conditions associated with contrails that have been observed. We use the Open Contrails dataset \citep{googleresearch2024-OpenContrails} to provide a ground-truth of contrails that have been tagged and verified by humans. Open Contrails contains multi-band satellite imagery from the GOES-16 satellite between [date 1] and [date 2] which have been filtered according to selection criteria set out in \citet{ng2024-Contrail}. The dataset provides [number] of images.
+
+
+Describe the human taggers
+
+
+The original purpose for Open Contrails was to provide a ground truth training dataset with which to train an ML method to identify contrails from satellite imagery, similar to previous effects by \citet{mccloskey2021-humanlabeled} and \citet{gourgue2025-dataset} --- though open contrails is much larger. We have leveraged the size of the dataset for another purpose
+
+\subsection{Contrail and Atmospheric Extraction}
+In addition to multi-band snapshots of GOES-16 imagery, each image has an associated series of binarised masks that show the individual instances where a contrail has been manually tagged, as well as an aggregated and flattened version 
+
+
+
+
+
+[number] 
+
+
+
+We make a number of assumptions
+
+
+
 
 ship tracking equivalent we share similarities to
 \citep{manshausen2022-Invisible}
@@ -126,7 +147,7 @@ ERA-5 data
 
 pathway for google contrail research
 \citep{mccloskey2023-Estimates} - goes16 irradiance (google) using ML. informs method used for open contrails study
-\citet{mccloskey2021-humanlabeled} \citet{gourgue2025-dataset} - smaller versions of the tagging used in open contrails
+
 \citep{googleresearch2024-OpenContrails} - Open Contrails dataset
 \citep{ng2024-Contrail} - the OG
 
@@ -166,7 +187,7 @@ pathway for google contrail research
 
 
 A major difficulty in being able to 
-\subsection{Contrail and Atmospheric Extraction}
+
 \subsection{Statistical Inference \& Predictions}
 
 TEXT
