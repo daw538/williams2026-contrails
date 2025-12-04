@@ -80,113 +80,51 @@ A significant challenge for contrail avoidance schemes is regarding the quality 
 
 Both traditional and ML have relative advantages and disadvantages to be aware of. Traditional algorithmic approaches are typically easier to understand than ML methods, with decisions and outputs in general more interpretable. ML methods often suffer from the `black-box' problem, which industry partners and policymakers may be more reluctant to make use of if decisions cannot be adequately justified. Traditional methods however are somewhat reliant on parametrisation schemes, of which there is significant uncertainty and variation between models for linear ice clouds such as contrails [how many models have contrail prediction as core components?]. ML methods can potentially overcome this barrier since a model can `learn' any required parametrisations and these can be adjusted in the light of new data. Once trained, predictions provided by these models are quick and cheap to produce, which could be advantageous in the practical rollout of a contrail avoidance scheme. Another difficulty common to many approaches, ML and traditional alike, is the requirement to match observed contrails to real flight data at some stage in the analysis. This is a non-trivial task, especially since contrail height cannot be easily elucidated from imagery, whilst there is an additional complication in the form of flight data availability, which typically is only available for certain time periods; has to be requested explicitly and often at financial cost.
 
-We propose a new method that aims to provide a tool that overcomes some of the above issues, blending the scalability and ease of calculation of ML methods, with the robust scientific explainability of a statistical method.
+We propose a new method that aims to provide a tool that overcomes some of the above issues, blending the scalability and ease of calculation of ML methods, with the robust scientific explainability of a statistical method. In the absence of a widespread database of suitable in-flight relative humidity measurements; rather than attempting to use algorithms or ML methods to match contrails explicitly to flight data, we leverage the behaviour of large-population statistics applied to a known database of confirmed contrails and a reanalysis dataset. Using this we learn the meteorological conditions associated with contrail formation, which through application of Bayesian methods we construct a simple predictive tool for contrail occurrence at a given humidity and pressure height.
 
-
-
-
-We design a diagnostic contrail method
-
-Attempts so far...
-
-Why our method is novel...
-
-
-In the absence of in-situ measurements of the atmospheric conditions when contrails form, can we learn anything from the climate state in a reanalysis product? Reanalyses have a distinct coverage advantage, covering the entire planet of a wide time-frame.
-
-
-Make use of a Bayesian approach
-
-Sure it has biases, but so does every model
-
-
-Using a ground-truth dataset
-
-
-Earlier studies have relied on matching satellite imagery to flight data
-Complex algorithms
-Commercially sensitive data
-Readiness for accessing past data
-
+- scope to be readily applied to different models
+- relies on few inputs
+- statistically robust
+- does not require commercial aviation data
+- era5 has biases, but these methods don't care (see teoh paper and refer to corrections)
+- roadmap for paper?
+- 
 
 
 
 
 
 \section{Methods}
-In order to construct a predictor for contrail occurrence, we first need to understand the meteorological conditions associated with contrails that have been observed. We use the Open Contrails dataset \citep{googleresearch2024-OpenContrails} to provide a ground-truth of contrails that have been tagged and verified by humans. Open Contrails contains multi-band satellite imagery from the GOES-16 satellite between [date 1] and [date 2] which have been filtered according to selection criteria set out in \citet{ng2024-Contrail}. The dataset provides [number] of images.
-
-
-Describe the human taggers
-
-
-The original purpose for Open Contrails was to provide a ground truth training dataset with which to train an ML method to identify contrails from satellite imagery, similar to previous effects by \citet{mccloskey2021-humanlabeled} and \citet{gourgue2025-dataset} --- though open contrails is much larger. We have leveraged the size of the dataset for another purpose
+In order to construct a predictor for contrail occurrence, we first need to understand the meteorological conditions associated with previously confirmed contrails. To achieve this, we leverage the Open Contrails dataset \citep{googleresearch2024-OpenContrails} to provide a ground-truth dataset of contrails that have tagged and verified by humans. Open Contrails contains multi-band imagery from the GOES-16 Advanced Baseline Imager (ABI) between April 2019 and April 2020, which have subsequently been filtered by criteria set out in \citet{ng2024-Contrail}. The authors' intention, as demonstrated, was to use this tagged dataset to train an ML model to identify contrails from satellite imagery, similar to previous efforts by \citet{mccloskey2021-humanlabeled} and \citet{gourgue2025-dataset}. Open Contrails provides a total of 20088 training images, with a further 1879 as a validation set. Given that contrails are not often found in isolation, images likely contain multiple contrails, providing a very large dataset from which to learn population level statistics. For our meteorological data, we use hourly ERA-5 reanalysis from the European Centre for Medium-Range Weather Forecasts (ECMWF) at $0.25^\circ$ resolution.
 
 \subsection{Contrail and Atmospheric Extraction}
-In addition to multi-band snapshots of GOES-16 imagery, each image has an associated series of binarised masks that show the individual instances where a contrail has been manually tagged, as well as an aggregated and flattened version 
+In addition to single-band snapshots from the GOES-16 ABI, each image in the Open Contrails dataset has an associated series of binarised masks, showing where a contrail has been manually labelled by each individual human tagger. These masks form the basis for our initial data extraction, with the process for extracting the atmospheric conditions associated with each contrail summarised thus:
+\begin{enumerate}
+    \itemsep0em
+    \item Geolocate dataset image, then iterate through contrail instance masks provided by each tagger (each mask contains a single contrail).
+    \item Skeletonise the feature to extract lat-lon endpoints and principle axis. Use the DBSCAN \citep{ester1996-densitybased} clustering algorithm on all endpoint vectors in image to create a set of aggregated contrails that are labelled by multiple taggers, as demonstrated in Figure~\ref{fig:contrail_extraction_method}.
+    \item Using the endpoints (boundary) for each identified contrail, construct the great-circle path linking them. Use the associated bearing to project a fractional distance inwards and outwards from the boundary, depicted by schematic in Figure~\ref{fig:contrail_projection}. This returns a total of six lat-lon locations: two external to the contrail (E); two at the boundary (B); and two inside the contrail (I).
+    \item Perform linear interpolation on the ERA-5 relative humidity field to provide vertical profiles for each location on each contrail.
+\end{enumerate}
+Figure~\ref{fig:contrail_extraction_example} provides an example of the extraction algorithm, but rather than applying to specific points, demonstrates the method applied along an extrapolated flight trajectory. This provides a cross-section of the atmospheric relative humidity profile along the path of the flight.
+
+The extraction algorithm described above makes a number of assumptions, which when considered for a single contrail in isolation, would fail to provide any meaningful or meaningful deductions. We assume that any plane that creates a contrail follows an approximately linear (i.e. great-circle) trajectory either side of the boundary, ruling out marked changes in flight bearing or altitude. We assume that the flight may have passed in either direction along the contrail, as well as remaining agnostic to the height of the contrail. We also note that the contrail itself may have been advected by the large-scale flow between formation and satellite observation. Clearly, for any individual flight, knowing information such as the direction of travel is vital for matching flight data with satellite imagery. When applied to over 100000 contrails however, we can not only minimise the impact of each of these assumptions, but rather begin to learn population level behaviours where the signal to noise ratio is significantly improved.
 
 
 
-
-
-[number] 
-
-
-
-We make a number of assumptions
-
-
+To complement, we perform a stochastic sample.........
 
 
 ship tracking equivalent we share similarities to
 \citep{manshausen2022-Invisible}
 
 ERA-5 data
-\citep{hersbach2020-ERA5} - European Centre for Medium-Range Weather Forecasts (ECMWF)
+\citep{hersbach2020-ERA5} - 
 
 
 pathway for google contrail research
 \citep{mccloskey2023-Estimates} - goes16 irradiance (google) using ML. informs method used for open contrails study
 
-\citep{googleresearch2024-OpenContrails} - Open Contrails dataset
-\citep{ng2024-Contrail} - the OG
-
-
-
-
-
-
-
-
-
-
-
-% Python
-
-
-\begin{itemize}
-    \itemsep-1em
-    % METHODOLOGY
-    \item Figure 1: Tagging algorithm
-    \item Figure 2: Demonstration of climate extraction
-    \item Figure 3: Projecting inside/outside contrails
-    % RESULTS
-    \item Figure 4: Map of contrail boundaries
-    \item Figure 5: Comparison of distributions
-    \item Figure 6: CVM test results/informed prior
-    \item Figure 7: Comparison of flat vs informed prior
-    \item Figure 8: Confusion matrix/test results
-    \item Figure 9: Use validation dataset to demonstrate predictions
-\end{itemize}
-
-
-
-
-
-
-
-
-A major difficulty in being able to 
 
 \subsection{Statistical Inference \& Predictions}
 
@@ -220,6 +158,13 @@ TEXT
     \label{fig:contrail_extraction_method}
 \end{figure*}
 
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=12cm]{plots/extraction_schematic.pdf}
+    \caption{Schematic of contrail extraction and projection. The flight path (FP) is assumed to extend along a great-circle beyond the boundary (B) points of the contrail (C). Stippling represents a region of high relative humidity conducive to contrail formation. External (E) and internal (I) projections of the contrail boundary along the flight path are applied to both ends of contrail (only one end is demonstrated for clarity).}
+    \label{fig:contrail_projection}
+\end{figure*}
+
 
 \begin{figure*}[htbp]
     \centering
@@ -229,16 +174,11 @@ TEXT
 \end{figure*}
 
 
-\begin{figure*}[htbp]
-    \centering
-    \includegraphics[width=12cm]{plots/extraction_schematic.pdf}
-    \caption{Schematic of contrail extraction and projection. The flight path (FP) is assumed to extend along a great-circle beyond the boundary (B) points of the contrail (C). Stippling represents a region of high relative humidity conducive to contrail formation. External (E) and internal (I) projections of the contrail boundary along the flight path are applied to both ends of contrail (only one end is demonstrated for clarity).}
-    \label{fig:contrail_projection}
-\end{figure*}
+
 
 
 \section{Results}
-TEXT
+Of the [number] contrail endpoints extracted using our algorithm, Figure~\ref{fig:contrail_boundary_map} shows the distribution of their endpoints over the north American region
 
 
 \subsubsection{HEADING}
@@ -250,7 +190,7 @@ TEXT
 \begin{figure*}
     \centering
     \includegraphics[width=12cm]{plots/population_analysis_contrail_boundary_locations_map.pdf}
-    \caption{Distribution of extracted contrail endpoints derived from the Open Contrails dataset. Dashed red bounding box represents spatial extend of $0.25^\circ$ ERA-5 data.}
+    \caption{Distribution of extracted contrail endpoints derived from the Open Contrails dataset. Dashed red bounding box represents spatial extent of $0.25^\circ$ ERA-5 data.}
     \label{fig:contrail_boundary_map}
 \end{figure*}
 
@@ -294,7 +234,26 @@ TEXT
 
 
 \conclusions  %% \conclusions[modified heading if necessary]
+
+
 TEXT
+
+
+\begin{itemize}
+    \itemsep-1em
+    % METHODOLOGY
+    \item Figure 1: Tagging algorithm
+    \item Figure 2: Demonstration of climate extraction
+    \item Figure 3: Projecting inside/outside contrails
+    % RESULTS
+    \item Figure 4: Map of contrail boundaries
+    \item Figure 5: Comparison of distributions
+    \item Figure 6: CVM test results/informed prior
+    \item Figure 7: Comparison of flat vs informed prior
+    \item Figure 8: Confusion matrix/test results
+    \item Figure 9: Use validation dataset to demonstrate predictions
+\end{itemize}
+
 
 %% The following commands are for the statements about the availability of data sets and/or software code corresponding to the manuscript.
 %% It is strongly recommended to make use of these sections in case data sets and/or software code have been part of your research the article is based on.
