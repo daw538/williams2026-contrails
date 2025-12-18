@@ -68,6 +68,9 @@ Decide on abstract later
 \introduction  %% \introduction[modified heading if necessary]
 The aviation sector is a global multi-billion pound industry that continues to experience rapid growth, despite a temporary contraction during the Covid-19 pandemic \citep{icao2023-Effects} and the ongoing backdrop of the climate crisis. Passenger and freight flows have approximately quadrupled between 1990 and 2019, with the industry having now rebounded past pre-pandemic levels \citep{icao2024-Passenger}. With predictions of 5\% per annum growth predicted over the coming decade \citep{vaugeois2019-International, gossling2020-global, jaramillo2022-IPCC6}, we must acknowledge that the aviation sector will continue to grow despite the climate crisis. We should, as a result, direct efforts into reducing the climate impact of the sector as a whole.
 
+%climate change is happening. This is driven by co2 emissions. Some of these emission come from aviation. Despite this sector expected to grow
+
+
 Aviation emissions presently contribute approximately 3.5\% of global anthropogenic effective radiative forcing (ERF) \citep{lee2009-Aviation, klower2021-Quantifying}. The climate impacts associated with aviation activity can be attributed to either \chem{CO_2} and non-\chem{CO_2} effects, with the effects of the former being better understood due to the action of burning fossil-derived hydrocarbons as fuel. While many economic sectors will decarbonise in future through electrification, there is no such `silver bullet' for aviation. Electric planes are expected to provide a minor contribution to short-haul flights by 2050 along with hydrogen-powered aircraft \citep{iata2021-NetZero, iea2021-Net}, however both are fraught with difficulties from range limitations \citep{schwab2021-Electrification} to logistical complications \citep{yusaf2022-Sustainable, degirmenci2023-Challenges}. Significant expectation is being placed on sustainable aircraft fuels (SAFs), which are otherwise conventional aviation fuels but produced from non-fossil sources that are less carbon-intensive to produce \citep{bauen2020-Sustainable, bergero2023-Pathways}.
 
 At present, the majority of aviation ERF comes from non-\chem{CO_2} effects; the contribution from which will only increase as the sector decarbonises and places an increasing reliance upon SAFs \citep{gryspeerdt2024-Operational}. Improved aircraft designs and fuels are actively being developed to provide more efficient flight \citep{saulgeot2023-Effects} and to reduce the ERF of nitrogen oxide (\chem{NO_x}) emissions \citep{fritz2020-role}, aerosols (black carbon and sulphates), and stratospheric water vapour \citep{voigt2021-Cleaner}. Each of these nonetheless are dwarfed by the largest contribution, from contrails and contrail-induced cirrus clouds \citep{singh2024-Understanding}, which provide an estimated 57\% of aviation's total ERF \citep{lee2021-contribution}.
@@ -128,6 +131,14 @@ To complement a set of extractions associated with confirmed contrail endpoints,
     \label{fig:contrail_projection}
 \end{figure*}
 
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{plots/open_contrails_contrail_extraction.png}
+    \caption{Extraction of ERA-5 relative humidity field for a single contrail: (a) shows relative humidity field at 200~\unit{hPa} with the location of 8 contrails (thin white lines), one of which (bold white line) has been selected for data extraction. The dotted line represents a projected extension of the aircraft trajectory along a great circle; (b) provides a cross-sectional view of the upper troposphere along the projected path, with the contrail location shown by the shaded region; (c) provides vertical profiles at each contrail boundary; (d) provides a similar view to (b) but focusses on pressure levels between $175$--$300$~\unit{hPa} for easier comparison.}
+    \label{fig:contrail_extraction_example}
+\end{figure*}
+
 \subsection{Statistical Inference \& Predictions}
 By drawing population samples with over 100,000 members, we can overcome much of the noise and uncertainty that plagues the consideration of any single contrail. This allows us to construct a distribution of relative humidity for both the contrail endpoint and stochastic samples. Since the two sample sizes are identical, we may subtract them to show their relative contributions at each reanalysis pressure level. If contrails are associated with a higher relative humidity, one would expect an excess of observations in the contrail endpoint sample at heights where aircraft commonly cruise. To assess if the two population samples are statistically significant, we use the Cram\'{e}r-von Mises test \citep{darling1957-KolmogorovSmirnov, anderson1962-Distribution}, which measures the goodness of fit between two empirical distributions: the probability distribution of relative humidity in the contrail endpoint and stochastic samples. A higher test statistic indicates greater overall difference between the cumulative density function of each distribution.
 
@@ -143,17 +154,9 @@ Using this equation the likelihood and evidence can be trivially drawn from our 
 
 Using binned relative humidity distributions and discrete pressure levels in the ERA-5 reanalysis, we can construct a look-up table that allows us to provide the probability of forming a contrail if an aircraft passes through a parcel of air at a particular height with a given relative humidity.
 
-
-
-
-One problem for assessing contrail prediction is that lack of contrail does not imply lack of plane
-
-To assess the predictions of the look-up table we make use of the projected extractions inside and outside the contrail endpoints. If the contrail boundary represents a critical threshold for relative humidity where a contrail can form, then one might expect a predictor to be equally likely to judge if that location could form a contrail or not. If however, we sample along the projected path inside and outside the contrail, assuming that relative humidity varies smoothly and monotonically in the vicinity of the boundary, then these locations should provide a more concrete assessment of 
-
-
-\begin{table}[htbp]
+\begin{table}[h]
 \centering
-\caption{}\label{tab:confusion_matrix_setup}
+\caption{Confusion matrix for contrail prediction based upon observance and prediction of contrails.}\label{tab:confusion_matrix_setup}
 \begin{tabular}{l|p{5.5cm}p{5.5cm}}
  & \textbf{Predicted} & \textbf{Not Predicted} \\ \cline{1-3}
 \textbf{Observed} & Plane created contrail and contrail predicted by model \textit{(hit)} & Plane created contrail but not predicted by model \textit{(miss)} \\
@@ -161,60 +164,14 @@ To assess the predictions of the look-up table we make use of the projected extr
 \end{tabular}
 \end{table}
 
-F1-score
-Confusion matrix
+If we treat our predictor as a binary classification, the performance of such a prediction can be conventionally assessed using a confusion matrix, which aggregates instances of an event occurring in reality versus whether it was predicted by the model. The four permutations are summarised in Table~\ref{tab:confusion_matrix_setup} and highlight an inherent problem with the traditional approach to the classification assessment: whilst if a contrail is observed we know a plane has passed through that portion of atmosphere at some point prior, the corollary is not true. The absence of a contrail does not imply no plane has passed through, since it is equally possible that atmospheric conditions were simply not conducive to contrail formation.
 
-This is where the 
+This uncertainty can be overcome however by making use of our previously extracted projections inside and outside of every contrail endpoint. Rather than making predictions at the contrail boundary itself, which represents a critical threshold of relative humidity, one can make predictions at the projected locations. Here we re-use our prior assumption that a plane is unlikely to make drastic deviations from its course immediately beyond the contrail, and that relative humidity varies smoothly and monotonically around the boundary. This provides locations that a plane most-likely passed through where contrails have both been observed and not observed, all, allowing us to construct a confusion matrix.
 
-
-Recall that during
+From the confusion matrix, the classified may be tested by first calculating the F1-score, then assessing the reciever-operator characteristic (ROC) curve .
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-%\begin{figure}[htbp]
-%    \centering
-%    \begin{subfigure}{0.3\textwidth}
-%        \includegraphics[width=\linewidth]{plots/open_contrails_method_1.png}
-%        \caption{Caption 1}
-%    \end{subfigure}
-%%    %\hfill
-%    \begin{subfigure}{0.3\textwidth}
-%        \includegraphics[width=\linewidth]{plots/open_contrails_method_2.png}
-%        \caption{Caption 2}
-%    \end{subfigure}
-%    %\hfill
-%    \begin{subfigure}{0.3\textwidth}
-%        \includegraphics[width=\linewidth]{plots/open_contrails_method_4.png}
-%        \caption{Caption 3}
-%%    \end{subfigure}
-%    \caption{Overall figure caption}
-%\end{figure}
-
-
-
-
-
-\begin{figure*}[htbp]
-    \centering
-    \includegraphics[width=0.8\textwidth]{plots/open_contrails_contrail_extraction.png}
-    \caption{Extraction of ERA-5 relative humidity field for a single contrail: (a) shows relative humidity field at 200~\unit{hPa} with the location of 8 contrails (thin white lines), one of which (bold white line) has been selected for data extraction. The dotted line represents a projected extension of the aircraft trajectory along a great circle; (b) provides a cross-sectional view of the upper troposphere along the projected path, with the contrail location shown by the shaded region; (c) provides vertical profiles at each contrail boundary; (d) provides a similar view to (b) but focusses on pressure levels between $175$--$300$~\unit{hPa} for easier comparison.}
-    \label{fig:contrail_extraction_example}
-\end{figure*}
 
 
 
