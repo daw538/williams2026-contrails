@@ -162,7 +162,7 @@ The construction of the confusion matrix provides a visual representation of the
 \begin{equation}
     F_1 = \frac{2\,\textrm{TP}}{\textrm{TP} + \textrm{FP} + \textrm{FN}} \rlap{,}
 \end{equation}
-provides an overall measure of predictive performance. The closer the value to 1, the higher the level of precision and recall, which in turn are measures of true predictions that are positives and true positives being predicted correctly. A further test of model performance is the receiver-operator characteristic (ROC) curve , which graphically represents the true positive rate against the false positive rate as the binary threshold (normally 0.5) is varied. A model with skill equivalent to random chance is depicted by the $y=x$ line, with well-performing models appearing above this line. The area under the curve (AUC) quantifies the performance, with values over 0.9 being considered excellent.
+provides an overall measure of predictive performance. The closer the value to 1, the higher the level of precision and recall, which in turn are measures of true predictions that are positives and true positives being predicted correctly. A further test of model performance is the receiver-operator characteristic (ROC) curve, which graphically represents the true positive rate against the false positive rate as the binary threshold (normally 0.5) is varied. A model with skill equivalent to random chance is depicted by the $y=x$ line, with well-performing models appearing above this line. The area under the curve (AUC) quantifies the performance, with values over 0.9 being considered excellent.
 
 %~~~~~~~~~~~~~~~~~~~
 % SECTION 3: RESULTS
@@ -184,10 +184,11 @@ As previously indicated, passing the training portion of \textit{OpenContrails} 
     \includegraphics[width=12cm]{plots/population_analysis_contrail_boundary_conditions_r_distribution_by_pressure_level_v2.pdf}
     \includegraphics[width=12cm]{plots/population_analysis_random_conditions_r_distribution_by_pressure_level_v2.pdf}
     \includegraphics[width=12cm]{plots/population_analysis_contrail_conditions_differences_r_distribution_by_pressure_level_v2.pdf}
-    \caption{Distributions of sampled binned relative humidity at 12 ERA-5 pressure levels: (a) for extracted contrail endpoints; (b) for stochastic sampling of domain; (c) difference between the two distributions. Total number of samples in each histogram is equal.}
+    \caption{Distributions of sampled binned relative humidity at 12 ERA-5 pressure levels: (a) for extracted contrail endpoints; (b) for stochastic sampling of domain; (c) difference between the two distributions. Total number of samples in each histogram is equal, with values on $y$-axis hidden since each distribution is normalised by the maximum value.}
     \label{fig:rh_distributions}
 \end{figure*}
 
+Figure~\ref{fig:rh_distributions} shows the distributions of relative humidity observed at a select number of pressure levels for the contrail-biased and stochastic samples of ERA-5, in addition to the difference between the two. If we focus on the pressure heights associated with common cruising flight levels (300--200~\unit{hPa}), some key differences can be identified. In the contrail-biased sample, all three heights show a strong distribution peak around 100\%
 
 
 
@@ -334,9 +335,12 @@ pathway for google contrail research
 
 
 
-\authorcontribution{TEXT} %% this section is mandatory
+\authorcontribution{DAW performed the analysis, created figures and wrote the initial manuscript.
 
-\competinginterests{TEXT} %% this section is mandatory even if you declare that no competing interests are present
+CJM and JMH} %% this section is mandatory
+
+
+\competinginterests{The authors have no competing interests to declare.} %% this section is mandatory even if you declare that no competing interests are present
 
 \disclaimer{TEXT} %% optional section
 
