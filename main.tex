@@ -61,10 +61,10 @@
 \begin{abstract}
 Despite the ongoing climate crisis and recent pandemic-induced disruption, the aviation sector is expected to experience 5\% annual growth over the next decade. While the industry moves towards decarbonisation through use of sustainable fuels and improved operating practices, the contribution by non-CO2 effects become ever more apparent. Contrails and contrail-induced cirrus clouds contribute an estimated 57\% to the sector’s total effective radiative forcing (ERF). Contrail avoidance methods are gaining ground as tools to strategically reroute flights to reduce their ERF by predicting contrail forming regions in advance.
 
-The task of prediction remains a challenge however, with typical methodologies employing either highly parametrised models that suffer from uncertainties, or machine learning methods that are heavily abstracted away from the background physics. We propose a novel, robust method for contrail prediction that leverages large-scale population behaviours. Using ERA-5 reanalysis and the \textit{OpenContrails} dataset for over 50,000 confirmed contrails between 2019 and 2020 over North America, we train an informed contrail predictor using Bayesian methods which we verify on unseen data. Results and statistical evaluation of this model are presented. This method provides a scalable but interpretable contrail predictor that could be run using output from numerical weather prediction models, or time-slice outputs from high-resolution climate models. 
+The task of prediction remains a challenge however, with typical methodologies employing either highly parametrised models that suffer from uncertainties, or machine learning methods that are heavily abstracted away from the background physics. We propose a novel, robust method for contrail prediction that leverages large-scale population behaviours. Using ERA-5 reanalysis and the \textit{OpenContrails} dataset for over 50,000 confirmed contrails between 2019 and 2020 over North America, we train an informed contrail predictor using Bayesian methods which we verify on unseen data. Results and statistical evaluation of this model are presented, providing a scalable but interpretable contrail predictor with good skill ($F_1=0.801$) that could be run using output from numerical weather prediction models, or time-slice outputs from high-resolution climate models. 
 \end{abstract}
 
-\copyrightstatement{TEXT (optional)} %% This section is optional and can be used for copyright transfers.
+%\copyrightstatement{TEXT (optional)} %% This section is optional and can be used for copyright transfers.
 
 
 
@@ -99,7 +99,7 @@ We propose a new method that aims to provide a toolkit to overcome some of the a
 
 \begin{figure*}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{plots/open_contrails_method_panel.png}
+    \includegraphics[width=0.8\textwidth]{plots/fig01.png}
     \caption{Example pipeline showing identification of extractable contrails from satellite imagery: (a) false-colour multi-band GOES-16 image using the ash colour scheme \citep{kulik2019-Satellitebased}; (b) contrails tagged by individual human labellers in the Open Contrails \citep{ng2024-Contrail} dataset; (c) contrails identified from the human-tagged data, using our algorithm to provide start/end locations.}
     \label{fig:contrail_extraction_method}
 \end{figure*}
@@ -108,7 +108,7 @@ To construct a predictor for contrail occurrence, we first need to understand th
 
 \begin{figure*}[htbp]
     \centering
-    \includegraphics[width=12cm]{plots/extraction_schematic.pdf}
+    \includegraphics[width=12cm]{plots/fig02.pdf}
     \caption{Schematic of contrail extraction and projection. The flight path (FP) is assumed to extend along a great-circle beyond the boundary (B) points of the contrail (C). Stippling represents a region of high relative humidity conducive to contrail formation. External (E) and internal (I) projections of the contrail boundary along the flight path are applied to both ends of contrail (only one end is demonstrated for clarity).}
     \label{fig:contrail_projection}
 \end{figure*}
@@ -127,7 +127,7 @@ Figure~\ref{fig:contrail_extraction_example} provides an example of the extracti
 
 \begin{figure*}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{plots/open_contrails_contrail_extraction.png}
+    \includegraphics[width=0.8\textwidth]{plots/fig03.png}
     \caption{Extraction of ERA-5 relative humidity field for a single contrail: (a) shows relative humidity field at 200~\unit{hPa} with the location of 8 contrails (thin white lines), one of which (bold white line) has been selected for data extraction. The dotted line represents a projected extension of the aircraft trajectory along a great circle; (b) provides a cross-sectional view of the upper troposphere along the projected path, with the contrail location shown by the shaded region; (c) provides vertical profiles at each contrail boundary; (d) provides a similar view to (b) but focusses on pressure levels between $175$--$300$~\unit{hPa} for easier comparison.}
     \label{fig:contrail_extraction_example}
 \end{figure*}
@@ -137,7 +137,7 @@ The extraction algorithm described above makes a number of assumptions, which wh
 To complement extractions of ERA-5 associated with confirmed contrail endpoints, we also perform an equally-sized stochastic sample of the reanalysis, bounding by the same spatio-temporal extent as the contrail extraction. The two very large sample sizes allow us to make powerful and robust statistical inferences about the likeliness of contrail formation for a given relative humidity by comparing the contrail-biased sample with the overall background climatology.
 
 \subsection{Statistical Inference \& Predictions}
-By drawing biased and stochastic samples with over 100,000 members each, we can overcome much of the noise and uncertainty that plagues the consideration of any single contrail; concerns about flight direction for example can be abstracted away. From these we can construct relative humidity distributions for each sample, with the difference between the two showing the relative over-contribution of certain ranges of relative humidity at each pressure level. If contrails are associated with a higher relative humidity, one would expect an excess of observations in the contrail-biased sample at heights where aircraft commonly cruise. To assess this assertion, and to test the overall statistical difference between the relative humidity distributions at each height, we use the two-tailed Cram\'{e}r-von Mises test \citep{darling1957-KolmogorovSmirnov, anderson1962-Distribution} which measures the goodness of fit between two empirical distributions: the probability distributions of relative humidity in the contrail-biased and stochastic samples. A higher test statistic indicates greater overall difference between the cumulative density function of each distribution. This test can tell us if the meteorological conditions extracted using contrail endpoints are significantly different to the background climatology. The test statistics also provide the basis for constructing a tool for contrail prediction and hence avoidance strategies.
+By drawing biased and stochastic samples with over 100,000 members each, we can overcome much of the noise and uncertainty that plagues the consideration of any single contrail. From these we can construct relative humidity distributions for each sample, with the difference between the two showing the relative over-contribution of certain ranges of relative humidity at each pressure level. If contrails are associated with a higher relative humidity, one would expect an excess of observations in the contrail-biased sample at heights where aircraft commonly cruise. To assess this assertion, and to test the overall statistical difference between the relative humidity distributions at each height, we use the two-tailed Cram\'{e}r-von Mises test \citep{darling1957-KolmogorovSmirnov, anderson1962-Distribution} which measures the goodness of fit between two empirical distributions: the probability distributions of relative humidity in the contrail-biased and stochastic samples. A higher test statistic indicates greater overall difference between the cumulative density function of each distribution. This test can tell us if the meteorological conditions extracted using contrail endpoints are significantly different to the background climatology. The test statistics also provide the basis for constructing a tool for contrail prediction and hence avoidance strategies.
 
 To construct our contrail predictor, one must first learn the likeliness of contrail formation from past relative humidity data. Calculation of such a probability is not immediately trivial, but we can invoke the toolkit provided by Bayesian statistics to achieve this. The key statement of Bayesian inference is that the probability of an event $A$ occurring given some prior knowledge $B$ is given by 
 \begin{equation}
@@ -184,7 +184,7 @@ with increasing model skill indicated by a value closer to 1. By default, these 
 
 \begin{figure*}
     \centering
-    \includegraphics[width=11cm]{plots/population_analysis_contrail_boundary_locations_map.pdf}
+    \includegraphics[width=11cm]{plots/fig04.pdf}
     \caption{Distribution of extracted contrail endpoints extracted from the \textit{OpenContrails} dataset and binned into grid cells congruent with the $0.25^\circ$ ERA-5 data. A logarithmic colourmap is used to highlight lower values while the dashed red bounding box represents the spatial extent of ERA-5 data.}
     \label{fig:contrail_boundary_map}
 \end{figure*}
@@ -193,9 +193,9 @@ Our extraction algorithm provides over 100,000 contrail-endpoints from the \text
 
 \begin{figure*}
     \centering
-    \includegraphics[width=12cm]{plots/population_analysis_contrail_boundary_conditions_r_distribution_by_pressure_level_v2.pdf}
-    \includegraphics[width=12cm]{plots/population_analysis_random_conditions_r_distribution_by_pressure_level_v2.pdf}
-    \includegraphics[width=12cm]{plots/population_analysis_contrail_conditions_differences_r_distribution_by_pressure_level_v2.pdf}
+    \includegraphics[width=12cm]{plots/fig05a.pdf}
+    \includegraphics[width=12cm]{plots/fig05b.pdf}
+    \includegraphics[width=12cm]{plots/fig05c.pdf}
     \caption{Distributions of sampled binned relative humidity at 12 ERA-5 pressure levels: (a) for extracted contrail endpoints; (b) for stochastic sampling of domain; (c) difference between the two distributions. Total number of samples in each histogram is equal, with values on $y$-axis hidden since each distribution is normalised by the maximum value.}
     \label{fig:rh_distributions}
 \end{figure*}
@@ -204,7 +204,7 @@ Figure~\ref{fig:contrail_boundary_map} shows the locations of each of our contra
 
 \begin{figure*}
     \centering
-    \includegraphics[width=7cm]{plots/population_analysis_statistical_test_cvm_test_statistic_by_pressure_level.pdf}
+    \includegraphics[width=7cm]{plots/fig06.pdf}
     \caption{Results from the Cram\'{e}r-von Mises test between a contrail-biased and stochastic sample of relative humidity in ERA-5 for over 100,000 individual samples. \textit{Left:} p-value of CVM test, with dashed blue line representing $5\sigma$ significance. \textit{Right:} CVM test statistic, explicitly presented without values since they do not have useful relevance here---the normalised form of the distribution is provided as the informed prior distribution.}
     \label{fig:cvm_results}
 \end{figure*}
@@ -213,7 +213,7 @@ Figure~\ref{fig:cvm_results} shows the results from the two-tailed Cram\'{e}r-vo
 
 \begin{figure*}
     \centering
-    \includegraphics[width=14cm]{plots/population_analysis_bayes_factor_rh_pressure_contrail_boundary_conditions.pdf}
+    \includegraphics[width=14cm]{plots/fig07.pdf}
     \caption{Comparison of the contrail predictor look-up table using a flat (left) and informed (right) prior. For each $5\%$ relative humidity bin and ERA-5 pressure level, the colour depicts the probability of contrail formation should an aircraft pass through such a parcel of air.}
     \label{fig:bayes}
 \end{figure*}
@@ -222,21 +222,26 @@ Using Bayes theorem we can now calculate contrail formation probabilities with o
 
 \begin{figure*}
     \centering
-    \includegraphics[width=14cm]{plots/f1_classifier_performance_metrics.pdf}
+    \includegraphics[width=14cm]{plots/fig08.pdf}
     \caption{Quantitative assessment of the contrail predictor as a classification task. \textit{Left}: Confusion matrix for contrail predictions versus projected observations. The labels C and NC represent contrails being predicted or not predicted. \textit{Middle}: The Receiver-Operator Characteric (ROC) curve for binary classification as the threshold value is swept between 0 and 1. \textit{Right}: The precision-recall curve, again as the binary threshold sweeps between 0 and 1.}
     \label{fig:classification}
 \end{figure*}
 
-Now in possession of a contrail prediction lookup-table, let us assess the performance of the classification task against a number of established metrics. The cruising altitude of aircraft, especially for transatlantic flights, is typically between flight levels FL290 and FL410; corresponding to a pressure range of approximately 300 and 200~\unit{hPa} respectively. The confusion matrix for classification predictions between these heights are shown in Figure~\ref{fig:classification}. As noted earlier in Section~\ref{sec:intro-extraction}, if no contrail is observed in a satellite image, that does not mean that a contrail could not have formed; it may simply be that no aircraft has passed through the region so none could be created. The flight projection method previously described however can overcome this limitation, allowing the four permutations of predicted versus classifications to be constructed. The confusion matrix shows that the dominant class is one where neither the model predicted a contrail, nor was one observed. Given the sky is not littered with contrails at all times, this makes intuitive sense as many satellite images will likely not contain any contrails. The second largest class are contrails that were observed and also predicted by the model, which arguably are the greatest initial indicator of model success. This category is more than three times larger than either of the false classifications, providing values of precision $= 0.831$, recall $= 0.774$, and F$_{1}= 0.801$. These results indicate a well-behaving model, which is additionally verified by the ROC curve in Figure~\ref{fig:classification}. The curve is much higher than the $y=x$ line (which denotes random skill), with an AUC close to 1. As identified by the confusion matrix however, the classifications are highly mismatched in size, so ROC is not the most useful graphical metric. The result for the precision-recall curve, which deals better with imbalanced classifications, shows the model's skill remains robust with a high level of skill. These results provide confidence that the contrail predictor does reasonably well at predicting whether contrails should be observed for a given set of input parameters. These quantitative results, whilst mathematically grounded, are not the most interpretable; how can one convince oneself that the model is really working, perhaps with a more qualitative result.
+Now in possession of a contrail prediction lookup-table, let us assess the performance of the classification task against a number of established metrics. The cruising altitude of aircraft, especially for transatlantic flights, is typically between flight levels FL290 and FL410; corresponding to a pressure range of approximately 300 and 200~\unit{hPa} respectively. The confusion matrix for classification predictions between these heights are shown in Figure~\ref{fig:classification}. As noted earlier in Section~\ref{sec:intro-extraction}, if no contrail is observed in a satellite image, that does not mean that a contrail could not have formed; it may simply be that no aircraft has passed through the region so none could be created. The flight projection method previously described however can overcome this limitation, allowing the four permutations of predicted versus classifications to be constructed. The confusion matrix shows that the dominant class is one where neither the model predicted a contrail, nor was one observed. Given the sky is not littered with contrails at all times, this makes intuitive sense as many satellite images will likely not contain any contrails. The second largest class are contrails that were observed and also predicted by the model, which arguably are the greatest initial indicator of model success. This category is more than three times larger than either of the false classifications, providing values of precision $= 0.831$, recall $= 0.774$, and F$_{1}= 0.801$. The two other classes represent failure cases where a contrail is observed but not forecast, or forecast but not observed.
+
+
+
+
+These results indicate a well-behaving model, which is additionally verified by the ROC curve in Figure~\ref{fig:classification}. The curve is much higher than the $y=x$ line (which denotes random skill), with an AUC close to 1. As identified by the confusion matrix however, the classifications are highly mismatched in size, so ROC is not the most useful graphical metric. The result for the precision-recall curve, which deals better with imbalanced classifications, shows the model's skill remains robust with a high level of skill. These results provide confidence that the contrail predictor does reasonably well at predicting whether contrails should be observed for a given set of input parameters. These quantitative results, whilst mathematically grounded, are not the most interpretable; how can one convince oneself that the model is really working, perhaps with a more qualitative result?
 
 \begin{figure*}
     \centering
-    \includegraphics[width=14cm]{plots/contrail_prediction_map_3.png}
+    \includegraphics[width=14cm]{plots/fig09a.png}
     \vspace{0.25cm}
-    \includegraphics[width=14cm]{plots/contrail_prediction_map_1.png}
+    \includegraphics[width=14cm]{plots/fig09b.png}
     \vspace{0.25cm}
-    \includegraphics[width=14cm]{plots/contrail_prediction_map_2.png}
-    \caption{Comparison of three predictions for contrail formation probability versus a satellite image taken at a similar time. Left panel shows composite false-colour GOES-16 image, where contrails can be identified as dark blue linear streaks. Right panel provides a modelled map of predicted contrail formation probability for a specific ERA-5 pressure level. Time, location and predicted pressure level are provided above each pair of images.}
+    \includegraphics[width=14cm]{plots/fig09c.png}
+    \caption{Comparison of three predictions from our model for contrail formation probability versus a satellite image taken at a similar time. Left panel shows composite false-colour GOES-16 image, where contrails can be identified as dark blue linear streaks. Right panel provides a modelled map of predicted contrail formation probability for a specific ERA-5 pressure level. Time, location and predicted pressure level are provided above each pair of images.}
     \label{fig:prediction_map}
 \end{figure*}
 
@@ -250,7 +255,7 @@ This study introduces a statistically robust and versatile method for the develo
 
 By requiring minimal inputs and demonstrating resilience to biases, such as those within the source ERA-5 relative humidity data (\textit{c.f.} ice supersaturation in \citet{teoh2022-Aviation}), our approach offers a highly scalable framework that is agnostic to the data source and readily applicable across diverse atmospheric models and observational datasets. This provides a basis for on-line contrail predictions with the output from a numerical weather prediction model. Unlike many previous approaches that are reliant on commercial aviation data, which often comes with licensing and cost considerations, our technique mitigates the inherent uncertainties associated with matching exact flights by leveraging the improved signal-to-noise ratio that results from large sample sizes. This approach is particularly valuable in both research and operational settings where quality or availability of accurate flight information varies substantially, such as over the mid-Atlantic where ADS-B data is often missing.
 
-A statistical assessment of our model shows a robust performance with good quantitative and qualitative skill. An F$_{1}$ score over $0.8$ represents a model with significantly better than random skill, with the ROC and precision-recall curve providing support to this. The comparison of satellite images and corresponding contrail prediction maps in Figure~\ref{fig:prediction_map} provides visual support where statistical metrics are harder to interpret by the general reader.
+A statistical assessment of our model shows a robust performance with good quantitative and qualitative skill. An F$_{1}$ score over $0.8$ represents a model with significantly better than random skill, with the ROC and precision-recall curve providing support to this. One should be aware of the two failure cases, which are additionally complicated by the fact that a model prediction may be correct but there was no plane to produce a contrail in the training image (or simply the model was wrong). The comparison of satellite images and corresponding contrail prediction maps in Figure~\ref{fig:prediction_map} provides a visual demonstration of the method where statistical metrics are harder to interpret by the general reader.
 
 We acknowledge that the model is not perfect or free from all biases. Whilst efforts have been made to consider various sources of uncertainty in the predictions, some cannot be ignored. The image selection criteria used in \textit{OpenContrails} inherently biases observations and hence extraction of atmospheric conditions to regions where aircraft commonly fly. Atmospheric extractions from the contrail samples may therefore be slightly biased due to having little data from specific areas, however we have sought to overcome this by extracting the stochastic samples from a much larger bounding-box region that covers areas over the ocean and more sparsely populated regions. In addition, the identification of contrails by human taggers and the subsequent ML model in \citet{ng2024-Contrail} is heavily influenced by the difficulty in identifying contrails in (false-colour) satellite images. Contrails are most clearly identifiable with underlying clear-sky conditions, with challenges posed by the presence of other natural ice clouds and substantial cover by underlying cloud layers. These scenarios could lead to the oversampling of dry conditions in the lower atmosphere in the contrail-sampled extractions, however this should be a less important when considering the upper atmosphere where aircraft typically cruise. Opportunities will arise in future to refine predictions as a greater proportion of the global aviation fleet is fitted with the instrumentation to measure relative humidity in-situ, an ability limited to a select few aircraft at present. There is also scope for further development and refinement of our method, for example moving away from a dependence upon a discretised look-up table.
 
@@ -314,12 +319,9 @@ Writing - review and editing: DAW, CJM, JMH.
 } %% this section is mandatory
 
 
-\competinginterests{The authors have no competing interests to declare.} %% this section is mandatory even if you declare that no competing interests are present
+\competinginterests{The authors declare that they have no conflict of interest.} %% this section is mandatory even if you declare that no competing interests are present
 
 %\disclaimer{TEXT} %% optional section
-
-
-\citep{wolf2025-Correction}
 
 \begin{acknowledgements}
 The authors would like to thank the reviewers for their time taken to comment on this manuscript, and also to the editor. We also acknowledge funding from NERC as part of the project Quantifying and Reducing aviation Contrail radiative forcing (QR-CODE) \citep{chen2024-Quantifying}, \texttt{NE/Z503800/1}.
