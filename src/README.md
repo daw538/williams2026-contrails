@@ -103,30 +103,18 @@ To run only some steps of the full pipeline:
 pixi run pipeline -- --stage src/namelists/stochastic_sampler.nml --stage src/namelists/population_analysis.nml
 ```
 
-## Things worth knowing
+## Notes
 
 - Each run writes its outputs into two folders: `data/williams2026_contrails/era5_oc_extractions/`
   for the extracted NetCDF files, and `data/williams2026_contrails/bayes_factors/`
   for the Bayes-factor lookup tables and the metrics JSON files. Output file
-  names are fixed (e.g. `oc_contrail_points.nc`) so re-runs overwrite the
-  previous run's files in place.
-- Step 1 is the slow one. If its output file already exists, set
+  names are fixed (e.g. `oc_contrail_points.nc`) so re-runs overwrites 
+  previous files in place.
+- Step 1 can take a while. If its output file already exists, set
   `skip_if_exists = .true.` in `src/namelists/contrail_sampler.nml` (or pass
-  `--skip-if-exists`) to reuse it instead of re-reading all the satellite
-  records.
+  `--skip-if-exists`) to reuse it instead of re-reading all the source images.
 - Relative file paths in the namelists are resolved from the repository root,
   so run from there.
 - `pixi run pipeline -- --dry-run` shows the planned steps and settings without
   running anything.
-
-## Other code in this directory
-
-- `contrails/contrail_extraction.py`, `contrails/open_contrails.py` — the
-  original extraction code and dataset reader, kept for reference.
-- `contrails/opencontrails_dataset_size.py` — prints the size of the raw
-  dataset: `pixi run dataset-size`.
-- `contrails/climate_extractor_scripts.sh` — example shell commands for the
-  climate extractor.
-- `cds_tools/` — downloads ERA5 data (`era5.py`) and converts it to zarr
-  (`convert_datasets_to_zarr.py`).
-- `geodata/`, `visuals/`, `force_module_reload.py` — supporting helpers.
+- There are some other files in the directory that aren't used directly in the pipeline but are retained for compatability with the notebooks
