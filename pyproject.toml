@@ -1,0 +1,109 @@
+# ======================== Project Metadata ========================
+[project]
+name = "contrails"
+version = "0.1.0"
+description = "Package for contrails project"
+authors = [{name = "daw538", email = "dw592@exeter.ac.uk"}]
+requires-python = ">= 3.11"
+dependencies = []   # These are the PyPI dependecies, added with
+                    # $ pixi add --pypi <package_name>
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+
+[tool.pixi.system-requirements]
+
+
+# ======================== Conda dependencies ======================
+# See above for PyPI dependencies
+[tool.pixi.dependencies]
+python = "3.12.*"
+numpy = ">=2.2.5,<3"
+scipy = ">=1.15.2,<2"
+matplotlib = ">=3.10.3,<4"
+seaborn = ">=0.13.2,<0.14"
+xarray = ">=2025.4.0,<2026"
+nc-time-axis = ">=1.4.1,<2"
+zarr = ">=3.0.7,<4"
+dask = ">=2025.5.0,<2026"
+cartopy = ">=0.24.0,<0.25"
+tensorflow = ">=2.18.0,<3"
+cfgrib = ">=0.9.15.0,<0.10"
+cftime = ">=1.6.4,<2"
+pandas = ">=2.2.3,<3"
+typer = ">=0.27.2,<0.28" # Provides command-line interface for .py scripts
+tqdm = ">=4.67.1,<5"
+jupyterlab = ">=4.4.2,<5"
+itables = ">=2.3.0,<3"
+ipywidgets = ">=8.1.7,<9"
+nodejs = ">=22.13.0,<22.14"
+cdsapi = ">=0.7.6,<0.8"
+netcdf4 = ">=1.7.2,<2"
+h5netcdf = ">=1.6.1,<2"
+scikit-image = ">=0.25.2,<0.26"
+scikit-learn = ">=1.6.1,<2"
+numba = ">=0.61.2,<0.62"
+pyproj = ">=3.7.1,<4"
+google-cloud-storage = ">=3.1.0,<4"
+flox = ">=0.10.4,<0.11"
+cmap = ">=0.6.2,<0.7"
+ipympl = ">=0.9.7,<0.10"
+folium = ">=0.19.7,<0.21"
+eccodes = ">=2.42.0,<3"
+rich = ">=15.0.0,<16"
+
+
+# ======================== Python Packaging ========================
+[tool.pixi.pypi-dependencies]
+contrails = { path = ".", editable = true }
+# Makes source code available as a package
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+
+# ======================== Optional Dependencies ===================
+# Packages not required for basic configuration, may be added using
+#   $ pixi add --feature notebooks jupyter
+#   $ pixi add --feature code-quality ruff pylint
+[tool.pixi.feature.notebooks.dependencies]
+jupyterlab = "*"
+itables = "*"
+xyzservices = ">=2025.4.0,<2026"
+folium = ">=0.19.6,<0.20"
+
+[tool.pixi.feature.code-quality.dependencies]
+ruff = "*"
+pylint = "*"
+
+# To then create an environment within which they may be run we use
+#   $ pixi workspace environment add dev --feature notebooks --feature code-quality
+[tool.pixi.environments]
+dev = ["notebooks", "code-quality"]
+
+# ======================== Tasks (Shortcuts) =======================
+[tool.pixi.tasks]
+era5-download = "python src/cds_tools/era5.py"
+convert-to-zarr = "python src/cds_tools/convert_datasets_to_zarr.py"
+convert-to-netcdf = "python data/era5_static_surface_quantities/convert_datasets_to_netcdf.py"
+contrail-sampler = "python src/contrails/contrail_sampler.py"
+climate-extractor = "python src/contrails/climate_extractor.py"
+stochastic-sampler = "python src/contrails/stochastic_sampler.py"
+population-analysis = "python src/contrails/population_analysis.py src/namelists/population_analysis.nml"
+pipeline = "python src/contrails/run_pipeline.py src/namelists/pipeline.nml"
+dataset-size = "python src/contrails/opencontrails_dataset_size.py"
+
+[tool.pixi.feature.notebooks.tasks]
+lab = "jupyter lab"
+#lab = "./run_jupyter_lab.sh"
+
+[tool.pixi.feature.code-quality.tasks]
+format = "ruff format src/"
+
+
+
+
+
+

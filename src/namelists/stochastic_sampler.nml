@@ -1,0 +1,29 @@
+! Namelist for src/contrails/stochastic_sampler.py (stage 3 of the reproducibility pipeline)
+!
+! Run:      pixi run stochastic-sampler -- --namelist src/namelists/stochastic_sampler.nml
+!           python src/contrails/stochastic_sampler.py --namelist src/namelists/stochastic_sampler.nml
+! Dry run:  add --dry-run
+!
+! Relative paths resolve against the repository root. CLI options override
+! namelist values.
+!
+! IMPORTANT: the sampling box bounds feed the rng draws (the box size changes
+! the number of lat/lon values the generator draws from), so to reproduce the
+! manuscript-era 2025-06-30 stochastic sample with seed 38 the box must be
+! lat 22.5-52.5, lon -127.5 to -57.5 — as set here. N is the number of samples
+! (106948 = 2 endpoints x 53474 contrails).
+!
+! ERA5 zarr is configurable; the pipeline uses the 20260918 download (wider
+! domain than the 20250704 download used for the original sample, but the old
+! grid is an exact coordinate subset, so the same box gives the same sample
+! points and r values agree to ~1e-6).
+
+&stochastic_sampler
+    zarr_path   = 'data/era5_oc_20260918/era5_zarr/ERA5_goes16_oc_0p25deg_hh_r_20260918.zarr'
+    var_name    = 'r'
+    N           = 106948
+    seed        = 38
+    lat_bounds  = 22.5, 52.5
+    lon_bounds  = -127.5, -57.5
+    output_file = 'data/williams2026_contrails/era5_oc_extractions/oc_stochastic_climate_r.nc'
+/

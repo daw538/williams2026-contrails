@@ -1,0 +1,42 @@
+! Namelist for src/contrails/contrail_sampler.py (stage 1 of the reproducibility pipeline)
+!
+! Run:      pixi run contrail-sampler -- --namelist src/namelists/contrail_sampler.nml
+!           python src/contrails/contrail_sampler.py --namelist src/namelists/contrail_sampler.nml
+! Dry run:  add --dry-run to print the resolved configuration without running
+!
+! Relative paths resolve against the repository root. CLI options override
+! namelist values; without --namelist the CLI options/defaults are used alone.
+!
+! skip_if_exists:
+!   .false. = always re-run the full tfrecord extraction (slow: processes every image)
+!   .true.  = reuse output_file if it already exists, skipping the extraction
+!
+! output_file uses a fixed name so this stage's output chains into
+! climate_extractor.nml / population_analysis.nml.
+
+&contrail_sampler
+    ! Open Contrails tfrecords dataset directory
+    dataset_dir           = 'data/opencontrails_ng2024_dataset/20250305/tfrecords'
+
+    ! Spatial and temporal domain of interest
+    lat_bounds            = 22.5, 52.5
+    lon_bounds            = -127.5, -57.5
+    start_date            = '2019-04'
+    end_date              = '2020-04'
+
+    ! Contrail tagging / clustering parameters
+    do_clustering         = .true.
+    min_members           = 2
+    eps_initial           = 0.35
+    eps_max               = 4.0
+    min_length            = 20.0
+    extend_proportionally = 0.3
+    verbose               = .false.
+
+    ! Output: era5_oc_extractions/ with a fixed file name so the result chains
+    ! into climate_extractor.nml / population_analysis.nml. output_dir is used
+    ! only when output_file is not set, giving a date-stamped name.
+    output_dir            = 'data/williams2026_contrails/era5_oc_extractions'
+    output_file           = 'data/williams2026_contrails/era5_oc_extractions/oc_contrail_points.nc'
+    skip_if_exists        = .true.
+/

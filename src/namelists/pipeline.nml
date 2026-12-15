@@ -1,0 +1,28 @@
+! Namelist for src/contrails/run_pipeline.py — the end-to-end reproducibility pipeline
+!
+! Run:      pixi run pipeline
+!           python src/contrails/run_pipeline.py src/namelists/pipeline.nml
+! Dry run:  add --dry-run
+! Subset:   add --stage src/namelists/stochastic_sampler.nml (repeatable) to run only some stages
+!
+! Each stage namelist's file stem must match its script: src/contrails/<stem>.py.
+! Stage outputs chain through the output_file paths in the stage namelists.
+! Relative paths resolve against the repository root: extracted NetCDFs land
+! in data/williams2026_contrails/era5_oc_extractions/ and the lookup tables +
+! metrics JSONs in data/williams2026_contrails/bayes_factors/.
+
+&pipeline
+    ! Stage namelists, run in order
+    stages            = 'src/namelists/contrail_sampler.nml', 'src/namelists/climate_extractor.nml', 'src/namelists/stochastic_sampler.nml', 'src/namelists/population_analysis.nml'
+
+    ! Reference metrics to verify against (manuscript-era values) and where the
+    ! population_analysis stage writes its actual metrics; both live alongside
+    ! the lookup tables in bayes_factors/
+    reference_metrics = 'data/williams2026_contrails/bayes_factors/reference_metrics.json'
+    metrics_json      = 'data/williams2026_contrails/bayes_factors/pipeline_metrics.json'
+
+    ! Verification tolerances: confusion-matrix counts within ±0.5% of the
+    ! reference count; scalar metrics within ±0.005 absolute
+    count_rel_tol     = 0.005
+    metric_abs_tol    = 0.005
+/
